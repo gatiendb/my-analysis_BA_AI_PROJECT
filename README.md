@@ -4,12 +4,12 @@
 
 An analysis of about 1.6 million beer reviews. Each review is one person scoring one beer on five things (overall, aroma, appearance, palate, taste) from 0 to 5.
 
-**Question:** Is a beer's alcohol by volume (ABV) linked to its overall rating? And how accurately can overall ratings be predicted from ABV and beer style?
+**Question:** Is a beer's alcohol by volume (ABV) linked to each of its five ratings (overall, aroma, appearance, palate, taste)? And how accurately can the overall rating be predicted from ABV and beer style?
 
 **Expectation, stated before seeing results:** moderate-ABV beers score higher than both low- and high-ABV beers, an "inverted U". ABV and style alone are not expected to predict ratings well.
 
 **How it is tested:**
-- **Association:** within each beer style, regress each of the five ratings on centred ABV and ABV², with style indicators. Overall rating is the main test; the other four are exploratory. These are associations, not causes.
+- **Association:** within each beer style, regress each of the five ratings on centred ABV and centred ABV², with style indicators. Centred means each beer's ABV minus its style's mean ABV. Overall rating is the main test; the other four are exploratory. These are associations, not causes.
 - **Prediction:** predict overall rating from ABV, ABV² and style. Beers are split 80/20 into train and test sets, with a fixed seed. Accuracy is measured by mean absolute error (MAE) and compared with two simple baselines: the overall mean and the style mean.
 
 The full question, theory, cleaning rules, test, and what counts as support are in [`plan.md`](plan.md).
@@ -17,7 +17,7 @@ The full question, theory, cleaning rules, test, and what counts as support are 
 ## The data
 
 - **File:** `data/raw/beer_reviews.csv`: 1,586,614 reviews, 13 columns, 172 MB.
-- **Source:** the `Kaggle_Beer_Reviews` dataset by user SWilliams20 on Hugging Face, downloaded on 5 November 2026.
+- **Source:** the [`Kaggle_Beer_Reviews`](https://huggingface.co/datasets/SWilliams20/Kaggle_Beer_Reviews) dataset by user SWilliams20 on Hugging Face, downloaded on 5 November 2026.
 - **Not in git.** The file is too large for GitHub, so it is listed in `.gitignore`. To rebuild the project, download it from the source above and place it at `data/raw/beer_reviews.csv`, without renaming or editing it.
 - **What's in it:** see [`results/00_exploratory_data_report.md`](results/00_exploratory_data_report.md) for column meanings, missing values and duplicates.
 

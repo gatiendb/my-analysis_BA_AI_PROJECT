@@ -4,7 +4,7 @@ _Written before looking at the results. Changes after that point are logged at t
 
 ## Question
 
-Is alcohol by volume (ABV) associated with a beer’s overall rating, and how accurately can overall ratings be predicted using ABV and beer style?
+Is alcohol by volume (ABV) associated with each of a beer’s five ratings (overall, aroma, appearance, palate, taste), and how accurately can overall ratings be predicted using ABV and beer style? The overall rating remains the primary hypothesis; the other four are exploratory comparisons.
 
 ## Theory
 
@@ -13,7 +13,7 @@ First, the user expects the beer's overall rating not to be positively correlate
 ## Data
 
 <!-- What is in data/raw/, where it came from, and when you got it. -->
-The data comes is the Kaggle_Beer_Reviews, from user SWilliams20. It was downloaded from Hugging face on the 5th of November 2026. 
+The data comes is the Kaggle_Beer_Reviews, from user SWilliams20. It was downloaded from Hugging face on the 5th of November 2026. Link: https://huggingface.co/datasets/SWilliams20/Kaggle_Beer_Reviews
 
 ## The test
 
@@ -75,3 +75,5 @@ Acceptable error alone does not establish that ABV and style are useful predicto
 
 <!-- YYYY-MM-DD — what changed, and why. -->
 2026-11-12 - Creation of the plan
+2026-11-12 - Added the dataset link (https://huggingface.co/datasets/SWilliams20/Kaggle_Beer_Reviews) to the Data section, so the source can be found again. No change to the question, test, or support criteria.
+2026-11-12 - Question widened to ask about all five ratings, to match the association test, which already models all five. The overall rating stays the primary hypothesis and the other four stay exploratory. No change to the test or support criteria. Made before any association or prediction results were seen.
