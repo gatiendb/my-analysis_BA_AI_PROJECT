@@ -16,10 +16,9 @@ The full question, theory, cleaning rules, test, and what counts as support are 
 
 ## The data
 
-- **File:** `data/raw/beer_reviews.csv`: 1,586,614 reviews, 13 columns, 172 MB.
-- **Source:** the [`Kaggle_Beer_Reviews`](https://huggingface.co/datasets/SWilliams20/Kaggle_Beer_Reviews) dataset by user SWilliams20 on Hugging Face, downloaded on 5 November 2026.
-- **Not in git.** The file is too large for GitHub, so it is listed in `.gitignore`. To rebuild the project, download it from the source above and place it at `data/raw/beer_reviews.csv`, without renaming or editing it.
-- **What's in it:** see [`results/00_exploratory_data_report.md`](results/00_exploratory_data_report.md) for column meanings, missing values and duplicates.
+[`Kaggle_Beer_Reviews`](https://huggingface.co/datasets/SWilliams20/Kaggle_Beer_Reviews) from Hugging Face: 1,586,614 reviews in one CSV. The file is **not in git**. Download it and place it at `data/raw/beer_reviews.csv` before running anything.
+
+See [`data/README.md`](data/README.md) for how to get and verify the file, what each column means, and known issues.
 
 ## How to rebuild everything
 
@@ -37,6 +36,7 @@ Run the scripts in `src/` in number order. Every file in `data/derived/` and `re
 | Path | What it is |
 |---|---|
 | `plan.md` | The question, the theory, and the exact test, written **before** looking at results |
+| `data/README.md` | Data source, download steps, columns, and known issues |
 | `data/raw/` | The dataset exactly as downloaded. Never edited. |
 | `data/derived/` | Data made by the scripts. Safe to delete and rebuild. |
 | `src/` | The code, numbered in the order it runs (`00_…`, `01_…`, …) |
