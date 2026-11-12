@@ -27,6 +27,7 @@ You need [uv](https://docs.astral.sh/uv/) and Python 3.13 (uv installs Python fo
 ```bash
 uv sync                                          # install dependencies
 uv run python src/00_exploratory_data_report.py  # describe the raw data
+uv run python src/01_clean.py                    # clean, following plan.md
 ```
 
 Run the scripts in `src/` in number order. Every file in `data/derived/` and `results/` is made by a script, so you can delete both folders and rebuild them from scratch.
@@ -60,6 +61,6 @@ The code is written by an AI agent (Claude Code) following [`AGENTS.md`](AGENTS.
 - [x] Project set up
 - [x] Exploratory data report (`src/00_exploratory_data_report.py`)
 - [x] Plan written (`plan.md`, 12 November 2026)
-- [ ] Cleaning (`src/01_clean.py`)
+- [x] Cleaning (`src/01_clean.py`): 1,586,614 → 1,504,382 reviews. See `results/01_clean_log.csv`.
 - [ ] Association analysis: ABV vs the five ratings
 - [ ] Prediction analysis: train/test split, MAE vs baselines

@@ -1,0 +1,117 @@
+flag,beer_beerid,beer_name,brewery_name,beer_style,beer_abv,n_reviews
+ABV <= 0.5%,20210,Liber,Companhia Cervejaria Brahma,Low Alcohol Beer,0.01,3
+ABV <= 0.5%,48553,Lindemans Chello,Brouwerij Lindemans,Lambic - Fruit,0.01,2
+ABV <= 0.5%,5792,Faxe Free,Royal Unibrew A/S,Low Alcohol Beer,0.05,1
+ABV <= 0.5%,5872,Bavaria Malt,Bavaria Brouwerij N.V.,Low Alcohol Beer,0.05,2
+ABV <= 0.5%,11198,Genesee NA,Genesee Brewing Co. / Dundee Brewing Co.,Low Alcohol Beer,0.05,10
+ABV <= 0.5%,26396,Xan Wellness,Bayerische Staatsbrauerei Weihenstephan,Low Alcohol Beer,0.05,1
+ABV <= 0.5%,36162,Budweiser NA,Anheuser-Busch,Low Alcohol Beer,0.05,2
+ABV <= 0.5%,72129,Arcobräu Non-Alcoholic Pale Weiss,Arcobräu Gräfliches Brauhaus,Hefeweizen,0.05,1
+ABV <= 0.5%,69508,Jupiler Force,Brasserie Piedboeuf,Low Alcohol Beer,0.08,1
+ABV <= 0.5%,40808,Asahi Point One,Asahi Breweries Ltd,Low Alcohol Beer,0.1,1
+ABV <= 0.5%,59239,Amstel Malt,Amstel Brouwerij B. V.,Low Alcohol Beer,0.1,2
+ABV <= 0.5%,60549,Laziza Peach,Brasserie Almaza S.A.L.,Low Alcohol Beer,0.1,2
+ABV <= 0.5%,66843,Laziza Apple,Brasserie Almaza S.A.L.,Low Alcohol Beer,0.1,2
+ABV <= 0.5%,66897,Malta Guinness,Guinness Nigeria PLC,Low Alcohol Beer,0.1,1
+ABV <= 0.5%,71521,Laziza,Brasserie Almaza S.A.L.,Low Alcohol Beer,0.1,1
+ABV <= 0.5%,75713,Pony Malta,Cervecería Bavaria,Low Alcohol Beer,0.1,1
+ABV <= 0.5%,75714,Xtra Malt,Samba Brewing Co. & Winery,Low Alcohol Beer,0.1,1
+ABV <= 0.5%,47942,Palm Green,Brouwerij Palm NV,Belgian Pale Ale,0.25,2
+ABV <= 0.5%,71143,Clausthaler Radler,Binding-Brauerei AG,Low Alcohol Beer,0.25,1
+ABV <= 0.5%,842,Clausthaler Golden Amber,Binding-Brauerei AG,Low Alcohol Beer,0.3,42
+ABV <= 0.5%,11093,Beck's Alkoholfrei,Brauerei Beck & Co.,Low Alcohol Beer,0.3,32
+ABV <= 0.5%,59094,Kamenitza 0%,Kamenitza AD,Low Alcohol Beer,0.3,2
+ABV <= 0.5%,62800,Sagres Zero,Sociedade Central de Cervejas,Low Alcohol Beer,0.3,1
+ABV <= 0.5%,72806,Sagres Zero Preta (Dark),Sociedade Central de Cervejas,Low Alcohol Beer,0.3,1
+ABV <= 0.5%,5719,Old Milwaukee Non Alcoholic,Pabst Brewing Company,Low Alcohol Beer,0.4,31
+ABV <= 0.5%,5747,Sharp's,Miller Brewing Co.,Low Alcohol Beer,0.4,37
+ABV <= 0.5%,27115,Schlossgold,Brau Union Österreich AG,Low Alcohol Beer,0.4,2
+ABV <= 0.5%,61288,Labatt Bleue Pilsener Déalcoolisée / Labatt Blue De-alcoholized Pilsener,Labatt Brewing Company Ltd.,Low Alcohol Beer,0.4,1
+ABV <= 0.5%,61472,Malta Corona,"Lion Brewery, Inc.",Low Alcohol Beer,0.4,1
+ABV <= 0.5%,63192,Malta El Sol,"Lion Brewery, Inc.",Low Alcohol Beer,0.4,1
+ABV <= 0.5%,72283,Weihenstephaner Alkoholfrei Original,Bayerische Staatsbrauerei Weihenstephan,Low Alcohol Beer,0.4,1
+ABV <= 0.5%,6906,Clausthaler Premium,Binding-Brauerei AG,Low Alcohol Beer,0.45,55
+ABV <= 0.5%,826,St. Pauli N. A.,St. Pauli Brauerei C.L. Wilh. Brandt Gmbh & Co.,Low Alcohol Beer,0.5,57
+ABV <= 0.5%,2140,Warsteiner Premium Fresh,Warsteiner Brauerei,Low Alcohol Beer,0.5,31
+ABV <= 0.5%,3452,Labatt Nordic / .5,Labatt Brewing Company Ltd.,Low Alcohol Beer,0.5,17
+ABV <= 0.5%,4697,Baltika #0 Non-Alcoholic,Baltika Breweries,Low Alcohol Beer,0.5,7
+ABV <= 0.5%,5333,Kaliber,Guinness Ltd.,Low Alcohol Beer,0.5,81
+ABV <= 0.5%,5392,Hackstein Amber NA,Old European Brewing Company,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,5415,Bitburger Drive,Bitburger Brauerei,Low Alcohol Beer,0.5,19
+ABV <= 0.5%,5727,O'Doul's,Anheuser-Busch,Low Alcohol Beer,0.5,137
+ABV <= 0.5%,5728,O'Doul's Amber,Anheuser-Busch,Low Alcohol Beer,0.5,102
+ABV <= 0.5%,5952,Malta India,"Cerveceria Vegana, S.A.",Low Alcohol Beer,0.5,14
+ABV <= 0.5%,6164,Frederick Scholz NA Amber,Old European Brewing Company,Low Alcohol Beer,0.5,2
+ABV <= 0.5%,6557,Kronenbier,Antarctica (Companhia Brasileira De Bebidas),Low Alcohol Beer,0.5,2
+ABV <= 0.5%,7211,Erdinger Weissbier Alkoholfrei,Erdinger Weissbräu,Low Alcohol Beer,0.5,32
+ABV <= 0.5%,8588,Coors Non-Alcoholic,Coors Brewing Company,Low Alcohol Beer,0.5,34
+ABV <= 0.5%,8589,Pabst Non-Alcoholic,Pabst Brewing Company,Low Alcohol Beer,0.5,12
+ABV <= 0.5%,8603,Coopers Birell,Coopers Brewery Limited,Low Alcohol Beer,0.5,9
+ABV <= 0.5%,9468,Bavaria NA,Bavaria Brouwerij N.V.,Low Alcohol Beer,0.5,7
+ABV <= 0.5%,11169,PC Red Brew,Labatt Brewing Company Ltd.,Low Alcohol Beer,0.5,5
+ABV <= 0.5%,11182,Beethoven,Karlsberg Brauerei,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,12600,Weihenstephaner Alkoholfrei Hefeweizen,Bayerische Staatsbrauerei Weihenstephan,Low Alcohol Beer,0.5,6
+ABV <= 0.5%,13733,Busch NA,Anheuser-Busch,Low Alcohol Beer,0.5,34
+ABV <= 0.5%,14246,Löwenbräu Alkoholfrei,Löwenbräu AG,Low Alcohol Beer,0.5,6
+ABV <= 0.5%,15372,Malta Carib,Carib Brewery Limited,Low Alcohol Beer,0.5,2
+ABV <= 0.5%,18829,Kapuziner Weissbier Alkoholfrei,Kulmbacher Brauerei AG,Kristalweizen,0.5,1
+ABV <= 0.5%,23697,ThomasBrau,Paulaner Brauerei GmbH & Co. KG,Low Alcohol Beer,0.5,16
+ABV <= 0.5%,25622,Kimmel Kvass,Kimmels Riga,Kvass,0.5,1
+ABV <= 0.5%,26447,Kulmbacher Alcoholfrei,Kulmbacher Brauerei AG,Low Alcohol Beer,0.5,4
+ABV <= 0.5%,26566,Old Milwaukee N/A,Sleeman Breweries Ltd.,Low Alcohol Beer,0.5,8
+ABV <= 0.5%,30367,Carlsberg Non-Alcoholic,Carlsberg Danmark A/S,Low Alcohol Beer,0.5,3
+ABV <= 0.5%,30800,Radegast Birell,Pivovar Radegast a.s.,Low Alcohol Beer,0.5,6
+ABV <= 0.5%,31430,Nevskoye Kronwerk,Vena Brewery,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,35758,Clausthaler Extra Herb Premium Alkoholfrei,Binding-Brauerei AG,Low Alcohol Beer,0.5,3
+ABV <= 0.5%,36650,Sol Cero,"Cervecería Cuauhtémoc Moctezuma, S.A. de C.V.",Low Alcohol Beer,0.5,4
+ABV <= 0.5%,37151,Sibirskaya Korona Non Alcoholic,Pivzavod AO Rosar,Euro Pale Lager,0.5,1
+ABV <= 0.5%,38121,Neumarkter Lammsbräu Weisse Alkoholfrei,Neumarkter Lammsbräu,Hefeweizen,0.5,1
+ABV <= 0.5%,38122,Neumarkter Lammsbräu Dunkle Weisse Alkoholfrei,Neumarkter Lammsbräu,Dunkelweizen,0.5,2
+ABV <= 0.5%,39457,Einbecker Brauherren Non-Alcoholic,Einbecker Brauhaus AG,Low Alcohol Beer,0.5,3
+ABV <= 0.5%,39770,Jupiler NA,Brasserie Piedboeuf,Low Alcohol Beer,0.5,4
+ABV <= 0.5%,39771,Stella Artois NA,Stella Artois,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,40783,Malt Squash,"Kirin Brewery Company, Limited",Low Alcohol Beer,0.5,1
+ABV <= 0.5%,40799,B Drive,Suginoya Brewery (Hamachi Shuzo K.K.),Low Alcohol Beer,0.5,1
+ABV <= 0.5%,42484,Kvas,All Stars Bakery,Kvass,0.5,26
+ABV <= 0.5%,44184,Zlaty Bazant Nealk,Pivovar Zlaty Bazant a.s.,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,47972,Fentimans Traditional Ginger Beer,Fentimans Ltd.,Herbed / Spiced Beer,0.5,3
+ABV <= 0.5%,52123,Karmi Classic,Browar Okocim S.A. (Carlsberg),Euro Dark Lager,0.5,1
+ABV <= 0.5%,53523,Bernard S &#269;istou Hlavou,Bernard Family Brewery,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,53885,Nanny State,BrewDog,American IPA,0.5,29
+ABV <= 0.5%,54185,Master Choice De-Alcoholized Ice Beer,Lakeport Brewing Company,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,54186,President's Choice Red Brew,Lakeport Brewing Company,Low Alcohol Beer,0.5,2
+ABV <= 0.5%,55004,Yanjing Wuchun N/A,Beijing Yanjing Beer Group Corporation,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,55537,Sol Cero Limón Y Sal,"Cervecería Cuauhtémoc Moctezuma, S.A. de C.V.",Low Alcohol Beer,0.5,2
+ABV <= 0.5%,57077,Schneider Weisse  Mein Alkoholfreies,Weisses Bräuhaus G. Schneider & Sohn GmbH,Low Alcohol Beer,0.5,5
+ABV <= 0.5%,58438,Fentimans Full Bodied Shandy,Fentimans Ltd.,Low Alcohol Beer,0.5,3
+ABV <= 0.5%,58698,PC (Presidents Choice) Blonde Brew,Brick Brewing Co. / Red Baron Lounge,Low Alcohol Beer,0.5,2
+ABV <= 0.5%,60025,Almaza Non Alcoholic,Brasserie Almaza S.A.L.,Low Alcohol Beer,0.5,2
+ABV <= 0.5%,60076,Malty,Israel Beer Breweries Ltd.,Kvass,0.5,3
+ABV <= 0.5%,61335,Spendrups Premium Lager Alkoholfri,Spendrups Bryggeri AB,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,61510,Labatt Blue Non-Alcoholic,Labatt Brewing Company Ltd.,Low Alcohol Beer,0.5,3
+ABV <= 0.5%,63483,Blindos Firmin&#279; Gira,UAB Švyturys,Kvass,0.5,1
+ABV <= 0.5%,64222,Preta Doce,Melo Abreu / Fabrica de Cervejas e Refrigerantes,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,65069,Kaiser,Cerveceria Costa Rica,Low Alcohol Beer,0.5,2
+ABV <= 0.5%,65445,Old Classical Kvass,Borodino ZAO,Kvass,0.5,1
+ABV <= 0.5%,67249,Störtebeker Frei-Bier,Stralsunder Brauerei,Low Alcohol Beer,0.5,2
+ABV <= 0.5%,68527,Stender,Grolsch Bierbrouwerij N.V.,Low Alcohol Beer,0.5,2
+ABV <= 0.5%,70123,Molson .5,Molson Coors Canada,Low Alcohol Beer,0.5,1
+ABV <= 0.5%,71779,Ozujsko Cool,Zagrebaèka Pivovara D.d.,Low Alcohol Beer,0.5,1
+ABV > 20.0%,1640,Samuel Adams Millennium,Boston Beer Company (Samuel Adams),American Strong Ale,21.0,22
+ABV > 20.0%,48881,Colossus,DuClaw Brewing Company,American Strong Ale,21.92,38
+ABV > 20.0%,44605,Black Damnation XI - Special Kay,De Struise Brouwers,Russian Imperial Stout,22.0,4
+ABV > 20.0%,59755,44 Magnum,LagerHaus Grill & Brewery,American Strong Ale,22.0,2
+ABV > 20.0%,2683,Samuel Adams Utopias MMII,Boston Beer Company (Samuel Adams),American Strong Ale,24.0,20
+ABV > 20.0%,9840,Samuel Adams Utopias MMIII,Boston Beer Company (Samuel Adams),American Strong Ale,25.0,27
+ABV > 20.0%,41120,Samuel Adams Utopias (Aged On Cocoa Nibs),Boston Beer Company (Samuel Adams),American Strong Ale,25.0,4
+ABV > 20.0%,56776,Black Damnation V - Double Black,De Struise Brouwers,American Double / Imperial Stout,26.0,74
+ABV > 20.0%,25759,Samuel Adams Utopias,Boston Beer Company (Samuel Adams),American Strong Ale,27.0,354
+ABV > 20.0%,74021,Ghost Deer,BrewDog,Belgian Strong Pale Ale,28.0,3
+ABV > 20.0%,35197,Dave,Hair of the Dog Brewing Company / Brewery and Tasting Room,English Barleywine,29.0,16
+ABV > 20.0%,51466,Schorschbräu Schorschbock 31%,Schorschbräu,Eisbock,30.86,1
+ABV > 20.0%,54571,Tactical Nuclear Penguin,BrewDog,American Double / Imperial Stout,32.0,88
+ABV > 20.0%,70633,Black Damnation VI - Messy,De Struise Brouwers,American Double / Imperial Stout,39.0,7
+ABV > 20.0%,55712,Schorschbräu Schorschbock 40%,Schorschbräu,Eisbock,39.44,3
+ABV > 20.0%,57015,Sink The Bismarck!,BrewDog,American Double / Imperial IPA,41.0,76
+ABV > 20.0%,57856,Schorschbräu Schorschbock 43%,Schorschbräu,Eisbock,43.0,2
+ABV > 20.0%,73368,Schorschbräu Schorschbock 57%,Schorschbräu,Eisbock,57.7,1

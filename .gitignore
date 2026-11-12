@@ -15,3 +15,6 @@ data/raw/*.csv
 # OS / editor junk
 .DS_Store
 .Rhistory
+
+# Derived data is rebuilt by the scripts in src/
+data/derived/*.parquet

@@ -1,0 +1,9 @@
+step,rule,rows_before,rows_removed,rows_after,reason
+0,Load raw file,1586614,0,1586614,"Checksum, 13 columns and numeric types verified; no blank reviewer names."
+1,"Exclude rows missing beer_abv, beer_style, beer_name or beer_beerid",1586614,67785,1518829,"Missing per column (beer_abv: 67,785, beer_style: 0, beer_name: 0, beer_beerid: 0)."
+2a,Named pairs: drop reviews older than the pair's latest,1518829,14435,1504394,plan.md: retain the most recent review per reviewer-beer pair.
+2b,Named pairs: collapse identical tied latest reviews to one,1504394,0,1504394,"plan.md: if tied latest records are identical, keep one."
+2c,Named pairs: drop conflicting tied latest reviews (no older substitute),1504394,12,1504382,plan.md: conflicting tied latest records excluded; 6 pair(s) affected.
+3,Anonymous reviews: keep each as a separate review,1504382,0,1504382,336 rows with no reviewer name; never grouped or deduplicated.
+4,Require all five ratings present and between 0 and 5 inclusive,1504382,0,1504382,plan.md; zero ratings are kept on purpose.
+5,"ABV investigation: flag unusual values, remove nothing",1504382,0,1504382,"116 beers flagged (1,762 reviews); see 01_clean_abv_flags.csv."

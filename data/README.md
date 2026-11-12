@@ -70,4 +70,6 @@ These are recorded here, not fixed: fixes happen in `src/`, as `plan.md` describ
 - **Exact duplicate rows:** none.
 - **Unusual ABV:** values range from 0.01% to 57.7%. 744 reviews are of beers above 20%.
 - **Uneven coverage:** the median beer has 2 reviews, the maximum 3,290. 36% of beers have only one review. The most active 1% of reviewers wrote 31% of all reviews.
+- **Unusual ABV values (found during cleaning):** 116 beers have ABV ≤ 0.5% or > 20%. They are listed in `results/01_clean_abv_flags.csv` and kept. Most look genuine: non-alcoholic beers, kvass, and known extreme beers such as Samuel Adams Utopias and the BrewDog and Schorschbräu record beers. One looks doubtful: Lindemans Chello (Lambic - Fruit) at 0.01%.
+- **HTML codes in names (found during cleaning):** some text is stored as web codes, e.g. `&#279;` instead of `ė`, and `&amp;` instead of `&`. This affects 113 beer names (249 cleaned reviews) and 38 brewery names. It is left as is, because beers are identified by ID, not name.
 - **IDs are consistent:** each `beer_beerid` always has the same name, style, ABV and brewery, and each `brewery_id` always has the same name.
