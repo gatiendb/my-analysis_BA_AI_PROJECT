@@ -1,0 +1,77 @@
+# Plan
+
+_Written before looking at the results. Changes after that point are logged at the bottom with a date and reason._
+
+## Question
+
+Is alcohol by volume (ABV) associated with a beer’s overall rating, and how accurately can overall ratings be predicted using ABV and beer style?
+
+## Theory
+
+First, the user expects the beer's overall rating not to be positively correlated with the ABV. Indeed, beers with a too high ABV tend to be, in the user's experience, less good than those with a moderate alcohol percentage. Therefore, it is expected that Moderate-ABV beers will score higher than both low- and high-ABV beers.. Second, the ABV and beer style aren't expected to give a good prediction of the rating, due to the variation of brewing techniques between different beers with the same ABV and style. 
+
+## Data
+
+<!-- What is in data/raw/, where it came from, and when you got it. -->
+The data comes is the Kaggle_Beer_Reviews, from user SWilliams20. It was downloaded from Hugging face on the 5th of November 2026. 
+
+## The test
+
+<!-- The exact analysis you will run: outcome, predictors/groups, model or statistic, and sample restrictions. -->
+### Sample and cleaning
+
+- Use individual reviews as observations.
+- Exclude rows missing ABV, beer style, beer name, or beer ID.
+- Require all five ratings to be present and between 0 and 5 inclusive. Retain zero ratings as an explicit analysis choice; the platform’s documented rating scale remains to be confirmed.
+- Investigate suspected invalid ABV values. Do not exclude values solely because they are unusual. Document any additional exclusion rule before applying it.
+- For each named reviewer–beer pair, retain the most recent review.
+- If the latest reviews share a timestamp, keep one if the records are identical. If they conflict, exclude those tied latest records without substituting an older review.
+- Treat each review with a missing reviewer name as a separate anonymous review.
+- Record the number of rows removed and the reason at every cleaning step.
+
+### Association analysis
+
+Calculate each style’s mean ABV using distinct beers, with each beer counted once. Subtract this mean from each beer’s ABV to obtain its within-style centred ABV.
+
+Fit a separate regression for each of the five ratings using centred ABV, centred ABV squared, and beer-style indicators. These models allow a curved within-style relationship and different typical ratings across styles.
+
+Report all five fitted relationships, their uncertainty, and the data coverage supporting them. Account for dependence between reviews sharing a beer or reviewer when estimating uncertainty. Treat the overall-rating relationship as the primary hypothesis; the other four are exploratory comparisons.
+
+Interpret results as associations, not causal effects.
+
+### Prediction analysis
+
+Predict individual overall ratings using ABV, ABV squared, and beer-style indicators.
+
+After cleaning, retain beers with more than five reviews. Then retain styles containing more than ten distinct eligible beers.
+
+Randomly assign 80% of eligible beers to training and 20% to testing, keeping all reviews of each beer together. Ensure styles evaluated in testing are represented in training. Fix and record the random seed before splitting.
+
+Use training data only to calculate any centring values, fit models, and construct baselines. Reserve test ratings for final evaluation.
+
+Evaluate predictions using mean absolute error (MAE), measured in rating points. Compare the model against:
+
+- Predicting the training-set mean overall rating for every review.
+- Predicting each beer style’s training-set mean overall rating.
+
+## What would count as support — and what would not
+
+<!-- State in advance which result supports the theory, which contradicts it, and which is inconclusive. -->
+### Association
+
+An inverted-U relationship in overall ratings would support my expectation if its estimated peak lies within the observed ABV range, with adequate observations on both sides and uncertainty consistent with the proposed pattern.
+
+A clearly increasing, decreasing, or U-shaped relationship would contradict the specific expectation that moderate-ABV beers score highest. An uncertain or approximately flat relationship would be inconclusive.
+
+Report the other four rating relationships regardless of their direction. Do not select only favourable findings.
+
+### Prediction
+
+I consider test-set MAE of 0.5 rating points or less acceptable. MAE above 0.5 would support my expectation of limited predictive accuracy.
+
+Acceptable error alone does not establish that ABV and style are useful predictors. Report improvement over both baselines. If a baseline performs equally well or better, the model has not demonstrated added predictive value against that baseline.
+
+## Changes to this plan
+
+<!-- YYYY-MM-DD — what changed, and why. -->
+2026-11-12 - Creation of the plan
