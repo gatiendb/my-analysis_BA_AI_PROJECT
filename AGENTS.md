@@ -1,11 +1,12 @@
 # AGENTS.md — standing instructions for the agent
 
-Read this file and `plan.md` before doing anything. Re-read them when you start a new session.
+Read this file, `README.md` and `plan.md` before doing anything. Re-read them when you start a new session.
 
 ## The layout
 
 | Path            | What lives there                                        | Rule                                  |
 |-----------------|---------------------------------------------------------|---------------------------------------|
+| `README.md`     | What the project is, where the data comes from, how to rebuild it, and current status | Keep it accurate. Update the status when a step is done. |
 | `plan.md`       | The question, the theory, and the test                  | The human owns it. Don't change it without asking. |
 | `data/raw/`     | The dataset exactly as given                            | **Never edit, rename, move, or overwrite anything here.** Read only. |
 | `data/derived/` | Everything the code makes from the raw data             | Only scripts write here. Never edit by hand. Safe to delete and rebuild. |
