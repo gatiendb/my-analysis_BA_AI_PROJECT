@@ -1,0 +1,7 @@
+check,result,previous,rerun,detail
+Same number of rows,PASS,1504382,1504382,
+"Same columns, same order",PASS,14,14,"brewery_id, brewery_name, review_time, review_overall, review_aroma, review_appearance, review_profilename, beer_style, review_palate, review_taste, beer_name, beer_abv, beer_beerid, review_date"
+Same column types,PASS,"brewery_id=int64; brewery_name=str; review_time=int64; review_overall=float64; review_aroma=float64; review_appearance=float64; review_profilename=str; beer_style=str; review_palate=float64; review_taste=float64; beer_name=str; beer_abv=float64; beer_beerid=int64; review_date=datetime64[us, UTC]","brewery_id=int64; brewery_name=str; review_time=int64; review_overall=float64; review_aroma=float64; review_appearance=float64; review_profilename=str; beer_style=str; review_palate=float64; review_taste=float64; beer_name=str; beer_abv=float64; beer_beerid=int64; review_date=datetime64[us, UTC]",
+"Same values in every cell, same row order",PASS,,,identical
+Same cleaning log,PASS,8,8,identical
+Same ABV flags,PASS,116,116,identical

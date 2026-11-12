@@ -28,6 +28,7 @@ You need [uv](https://docs.astral.sh/uv/) and Python 3.13 (uv installs Python fo
 uv sync                                          # install dependencies
 uv run python src/00_exploratory_data_report.py  # describe the raw data
 uv run python src/01_clean.py                    # clean, following plan.md
+uv run python src/02_check_clean_reproducible.py # rerun cleaning, check it matches
 ```
 
 Run the scripts in `src/` in number order. Every file in `data/derived/` and `results/` is made by a script, so you can delete both folders and rebuild them from scratch.
