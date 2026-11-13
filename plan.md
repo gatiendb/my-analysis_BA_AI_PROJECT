@@ -77,3 +77,9 @@ Acceptable error alone does not establish that ABV and style are useful predicto
 2026-11-12 - Creation of the plan
 2026-11-12 - Added the dataset link (https://huggingface.co/datasets/SWilliams20/Kaggle_Beer_Reviews) to the Data section, so the source can be found again. No change to the question, test, or support criteria.
 2026-11-12 - Question widened to ask about all five ratings, to match the association test, which already models all five. The overall rating stays the primary hypothesis and the other four stay exploratory. No change to the test or support criteria. Made before any association or prediction results were seen.
+2026-11-13 - Made the association support criteria precise, and added one exploratory sensitivity check. Both agreed with the user before any association results were seen. All tests use the 95% level. Uncertainty is two-way clustered by beer and reviewer, with each anonymous review counted as its own reviewer. The peak is at centred ABV = -b1/(2*b2), and its interval comes from the delta method. "Observed range" means the 1st-99th percentile of centred ABV across reviews.
+  - Supports the inverted U: b2 < 0 with its 95% interval excluding 0, AND the peak's 95% interval lies inside the observed range, AND at least 5% of reviews lie on each side of the peak.
+  - Contradicts (U-shaped): b2 > 0 with its 95% interval excluding 0.
+  - Contradicts (increasing / decreasing): not one of the above, and the fitted slope (b1 + 2*b2*x) is clearly positive (or clearly negative) at both ends of the observed range, meaning its 95% interval excludes 0 with the same sign at the 1st and 99th percentiles.
+  - Inconclusive: anything else.
+  - Sensitivity check (exploratory): rerun all five models without the 116 beers flagged for unusual ABV (ABV <= 0.5% or > 20%, listed in results/01_clean_abv_flags.csv). The style means are recomputed without them. This shows whether a few extreme beers drive the curve. The main test is unchanged.

@@ -17,3 +17,10 @@ Where the agent went wrong, and how it was found. Newest at the bottom. Never de
 - **How it was found:** The agent read the generated `results/00_exploratory_data_report.md` from start to finish after the first run.
 - **Impact:** Display only, in `results/00_exploratory_data_report.md`. No computed number was wrong.
 - **Fix:** Pass years and IDs to the table as plain text, trim trailing zeros on decimals, and show tiny percentages as "<0.01%".
+
+## 2026-11-13 — Wrongly said the high-ABV beers drove the sensitivity result
+
+- **What went wrong:** When reporting the exploratory sensitivity check from `src/03_association.py`, the agent said that "a handful of extreme beers flatten the curve at the strong end". That blames the high-ABV beers only. But the check removed **both** groups at once: 98 beers with ABV ≤ 0.5% (1,020 reviews) and 18 beers with ABV > 20% (742 reviews). With both removed together, the check cannot tell which group, or the combination, caused the change. That claim was not supported by the analysis.
+- **How it was found:** Noticed by the human when reviewing the report, before committing.
+- **Impact:** The chat summary of the association results only. No number, file or verdict was wrong. `plan.md` and the result files describe the check correctly, as removing all 116 flagged beers. The claim was not written into any project file.
+- **Fix:** Corrected the report. The sensitivity result is now described as "removing the 116 flagged beers (both the lowest and the highest ABV)", with no attribution to either group. Separating the two groups would need new exploratory checks, which have to be agreed with the human first (AGENTS.md rule 6).

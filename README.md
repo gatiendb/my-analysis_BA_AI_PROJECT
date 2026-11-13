@@ -29,6 +29,7 @@ uv sync                                          # install dependencies
 uv run python src/00_exploratory_data_report.py  # describe the raw data
 uv run python src/01_clean.py                    # clean, following plan.md
 uv run python src/02_check_clean_reproducible.py # rerun cleaning, check it matches
+uv run python src/03_association.py              # ABV vs the five ratings
 ```
 
 Run the scripts in `src/` in number order. Every file in `data/derived/` and `results/` is made by a script, so you can delete both folders and rebuild them from scratch.
@@ -63,5 +64,5 @@ The code is written by an AI agent (Claude Code) following [`AGENTS.md`](AGENTS.
 - [x] Exploratory data report (`src/00_exploratory_data_report.py`)
 - [x] Plan written (`plan.md`, 12 November 2026)
 - [x] Cleaning (`src/01_clean.py`): 1,586,614 → 1,504,382 reviews. See `results/01_clean_log.csv`.
-- [ ] Association analysis: ABV vs the five ratings
+- [x] Association analysis: ABV vs the five ratings (`src/03_association.py`). Primary result (overall rating): **inconclusive** under the pre-set rules. See `results/03_association_peaks.csv`.
 - [ ] Prediction analysis: train/test split, MAE vs baselines
