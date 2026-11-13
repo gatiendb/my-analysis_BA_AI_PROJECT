@@ -1,0 +1,7 @@
+quantity,method,value,ci95_lo,ci95_hi,verdict,note
+MAE,Model: style + cABV + cABV^2,0.5049128441292693,0.494930858016452,0.5154341402875531,Limited accuracy (> 0.5),"95% interval includes 0.5, so the classification is uncertain"
+MAE,Baseline: training mean,0.548585228810403,0.5358094020842427,0.5635823193507307,,
+MAE,Baseline: style training mean,0.5049485843639204,0.4952451790816831,0.5152820672454266,,
+Improvement (baseline MAE - model MAE),Improvement over training-mean baseline,0.04367238468113366,0.0350931072763558,0.05287171456428089,Supports improvement by the model,rating points; positive = model better
+Improvement (baseline MAE - model MAE),Improvement over style-mean baseline,3.574023465113818e-05,-0.0009207677935711949,0.0008920933039234986,Difference uncertain (interval includes 0),rating points; positive = model better
+Model predictions outside 0-5,model,0.0,,,,"out of 277,596 test reviews; not clipped"

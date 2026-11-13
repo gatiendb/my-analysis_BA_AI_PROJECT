@@ -1,0 +1,6 @@
+stage,n_reviews,n_beers,n_styles
+Cleaned data,1504382,49012,104
+Beers with more than 5 reviews,1440766,17189,104
+Styles with more than 10 eligible beers,1439665,17173,102
+Training set,1162069,13740,102
+Test set,277596,3433,102
