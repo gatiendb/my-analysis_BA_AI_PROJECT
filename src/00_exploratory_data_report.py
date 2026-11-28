@@ -88,10 +88,11 @@ def main() -> None:
         "about the beer (name, style, alcohol %, brewery). The beer information "
         "is repeated on every review of that beer.\n"
     )
-    w("Here is the first row, shown as a list:\n")
-    first = df.iloc[0]
-    w(md_table([[c, first[c]] for c in df.columns], ["column", "value"]))
-    w("")
+    # Privacy (revised 2026-11-28): no raw row is printed, because a full row
+    # (username, time, beer, scores) identifies a real reviewer. Column-level
+    # examples are in section 3, without any username.
+    w("The 13 columns are described in section 3. No individual review is "
+      "reproduced here, to avoid exposing reviewer identities.\n")
 
     # 2. Shape -----------------------------------------------------------------
     w("## 2. Table shape\n")
@@ -113,6 +114,8 @@ def main() -> None:
     for c in df.columns:
         s = df[c]
         ex = s.dropna().iloc[0] if s.notna().any() else ""
+        if c == "review_profilename":
+            ex = "(not shown: username)"  # privacy, revised 2026-11-28
         if pd.api.types.is_numeric_dtype(s):
             rng = f"{fmt(float(s.min()))} to {fmt(float(s.max()))}"
         else:
@@ -272,12 +275,12 @@ def main() -> None:
             f"- Of those extra rows, {same_time:,} also share the same `review_time`. "
             "These look like true double entries rather than a re-review later.\n"
         )
-        w("Example (one reviewer, one beer, several rows):\n")
-        ex_key = dup_rows.groupby(key).size().sort_values(ascending=False).index[0]
-        ex = dup_rows[(dup_rows[key[0]] == ex_key[0]) & (dup_rows[key[1]] == ex_key[1])]
-        ex = ex.assign(date=pd.to_datetime(ex["review_time"], unit="s").dt.date)
-        show = ["review_profilename", "beer_name", "date", "review_overall", "review_taste"]
-        w(md_table(ex[show].head(6).values.tolist(), show))
+        # Privacy (revised 2026-11-28): counts only, no per-reviewer example rows.
+        sizes = dup_rows.groupby(key).size().value_counts().sort_index()
+        w("How many reviews each repeated (reviewer, beer) pair has "
+          "(counts only; no individual reviewer is shown):\n")
+        w(md_table([[str(k), int(v)] for k, v in sizes.items()],
+                   ["reviews of the same beer by the same person", "pairs"]))
         w("")
 
     w("### 5d. Do the IDs line up with the names?\n")

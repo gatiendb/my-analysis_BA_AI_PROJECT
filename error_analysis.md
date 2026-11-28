@@ -20,7 +20,7 @@ Each statement below rests on one of three kinds of evidence:
 | Source | What it provides |
 |---|---|
 | [`AGENTS.md`](AGENTS.md), [`plan.md`](plan.md) | Project rules, including rule 8 (log mistakes before fixing), and the dated plan amendments |
-| [`mistakes.md`](mistakes.md) | Guided-run mistake log: 2 entries made at the time, plus 1 added retrospectively on 28 November (error 3) |
+| [`mistakes.md`](mistakes.md) | Guided-run mistake log: 2 entries made at the time, plus 2 added on 28 November (error 3, logged retrospectively, and error 5) |
 | [`autonomous_run/mistakes.md`](autonomous_run/mistakes.md) | Autonomous-run mistake log: 3 entries, of which 2 are copies of the guided-run entries |
 | [`autonomous_run/autonomous_run_log.md`](autonomous_run/autonomous_run_log.md) | The agent's account of the autonomous run |
 | [`workflow_comparison.md`](workflow_comparison.md) | The comparison document for the two runs |
@@ -40,8 +40,9 @@ The request named `Workflow.md`. No file of that name exists in either run, so t
 | 2 | Sensitivity result wrongly attributed to high-ABV beers | Guided | Human, reviewing the report | Yes, at the time | A chat explanation |
 | 3 | Two proposed prediction rules departed from the plan | Guided | Human, reviewing the proposal | Retrospectively, 28 Nov | Proposed rules, never implemented |
 | 4 | Verification script read a column from the wrong file | Autonomous | Agent, from a crash | Yes, at the time | Verification code |
+| 5 | Guided data report showed real reviewer usernames | Guided | Final submission review | Yes, when found (28 Nov) | Presentation and privacy of a saved descriptive report |
 
-No documented error changed the final numerical estimates or statistical verdicts. The formatting error affected a saved report's presentation; the other errors affected a chat explanation, proposed rules, or verification code.
+No documented error changed the final numerical estimates or statistical verdicts. The formatting error affected a saved report's presentation; the other errors affected a chat explanation, proposed rules, or verification code. Error 5, found later, affected the privacy of the same descriptive report.
 
 ## The errors
 
@@ -73,7 +74,7 @@ No documented error changed the final numerical estimates or statistical verdict
 
 ### 3. Prediction proposal departed from the plan (guided run; event 13 November, logged 28 November)
 
-- **What happened** (documented, [`evidence/prediction_rule_corrections.md`](evidence/prediction_rule_corrections.md)): before any prediction code existed, the agent proposed two decision rules.
+- **What happened** (documented, [`evidence/prediction_rule_corrections.md`](evidence/prediction_rule_corrections.md)): the agent proposed two decision rules before the prediction script was first written in the session (excerpts 1 and 5).
   - **(a) Accuracy:** classify MAE by its 95% interval ("Acceptable if the upper end of the 95% bootstrap interval is ≤ 0.5"). `plan.md` applies the 0.5 threshold to the test MAE itself.
   - **(b) Baselines:** if the improvement's interval includes 0, "the baseline does equally well or better". The plan uses that phrase, but an interval including 0 shows only that the difference is uncertain.
 - **Detection** (documented): the human's message four and a half minutes later (2026-11-13T14:04:57Z). It asked to preserve the threshold "rather than replacing the original threshold with a confidence-limit rule", and to "Correct the baseline verdicts".
@@ -82,8 +83,8 @@ No documented error changed the final numerical estimates or statistical verdict
   - *Inferred:*
     - (a) carried the interval-based style of the association rules over to a criterion the plan had already fixed.
     - (b) applied the plan's wording "equally well or better" to "no detected difference". The plan's phrase may have invited that reading, but the human's correction rules it out.
-- **Effect:** Proposed rules only. No script had been written, and the corrected rules were written into `plan.md` (change log, 13 November, prediction) before `src/04_prediction.py` was created.
-- **Why numerical checks did not catch it:** there was nothing to check yet, because the prediction script did not exist. Even afterwards, numerical checks test that the code computes what it says. They can't test whether a decision rule matches the plan. Human review of the proposal caught it.
+- **Effect:** Proposed rules only. According to the transcript excerpts, the corrected rules were appended to `plan.md` at 14:15 UTC (excerpt 4). `src/04_prediction.py` was first written at 14:20 UTC (excerpt 5), after the correction and the human's approval (excerpt 3).
+- **Why numerical checks did not catch it:** there was nothing to check yet, because the prediction script had not been written in the session (excerpt 5). Even afterwards, numerical checks test that the code computes what it says. They can't test whether a decision rule matches the plan. Human review of the proposal caught it.
 - **Logging:**
   - `AGENTS.md` rule 8 asks for an entry "straight away". None was made on 13 November.
   - An entry was appended to [`mistakes.md`](mistakes.md) on 28 November, after the first version of this note found the gap. It is dated with the event date and marked as logged late.
@@ -98,6 +99,22 @@ No documented error changed the final numerical estimates or statistical verdict
   - *Inferred:* related columns are spread across several result files.
 - **Effect:** Verification code. The script stopped before writing its output.
 - **Correction** (documented in the current script): the interval check (lines 179–181) loops over the table loaded from `COEF`, the coefficients file (lines 35 and 165). The first, faulty version is not preserved; only the agent's account describes it.
+
+### 5. Reviewer usernames in the guided data report (guided run; written 5 November, found 28 November)
+
+- **What happened** (documented, by comparing the committed report with the revised one): `src/00_exploratory_data_report.py` copied real reviewer usernames into `results/00_exploratory_data_report.md`, in three places:
+  - the first raw row;
+  - the example value in the column table;
+  - a worked example of one reviewer's repeated reviews.
+
+  Two distinct usernames appeared.
+- **Detection:** a final review of the submission flagged usernames in generated reports. The agent then searched all tracked text files for tokens equal to a username in the raw data. No other file contained real usernames, and the autonomous run's report had none.
+- **Cause:**
+  - *Documented:* the script printed raw rows.
+  - *Inferred:* the report was designed to show "what one row is", and privacy was not considered. The autonomous run's prompt, by contrast, explicitly forbade showing usernames.
+- **Effect:** Privacy and presentation of one descriptive report. No analysis reads that report, so no estimate, sample or verdict is affected.
+- **Correction:** The script now prints no raw row or per-reviewer example, and reports counts only. The report was regenerated by rerunning that script alone, with the raw-data checksum confirmed unchanged. Logged in [`mistakes.md`](mistakes.md) before the fix.
+- **Not changed:** the human-check notebook `autonomous_run/by_hand_checks.ipynb` also contains the two usernames in its saved outputs. It is human-owned and was not edited.
 
 ## Differences that are not errors
 
@@ -119,7 +136,7 @@ All recorded in [`user_checks.md`](user_checks.md) at the project root.
 | Check | Run checked | Method recorded | Evidence available now |
 |---|---|---|---|
 | Three data-report figures, plus reconciliation of the repeat-review counts | Guided run (the agent's initial data report) | pandas, in `by_hand_checks.ipynb` | `user_checks.md`, and cells 0–10 of both notebook copies. These cells contain `nunique`, `shape`, `isna` and `drop_duplicates` code and a comment explaining the 14,441 vs 14,435 reconciliation. |
-| Peak and the three support criteria for overall rating | **Guided run.** The human confirmed this in the conversation on 28 November. `user_checks.md` names the files (`results/03_association_*.csv`) but **does not yet record which run's files**. | Calculator | `user_checks.md` only. The run's values agree with both runs to the precision shown. |
+| Peak and the three support criteria for overall rating | **Guided run.** `user_checks.md` states: "I used the guided run’s result files" (added by the human on 28 November). | Calculator | `user_checks.md` only. The values agree with both runs to the precision shown. |
 | Three test MAEs and two improvements | Autonomous run | Code in a notebook section "Autonomous Run - MAE Check", per `user_checks.md` | `user_checks.md`, and `autonomous_run/by_hand_checks.ipynb` cells 11–13. The code reads `data/derived/04_prediction_test_predictions.parquet`, a file only the autonomous run writes. Its saved output matches the five values in `user_checks.md` exactly. |
 
 `autonomous_run/user_checks.md` was an empty template with no checks recorded. It is not part of the submission; all human checks are in the root `user_checks.md`.
@@ -146,7 +163,7 @@ All recorded in [`user_checks.md`](user_checks.md) at the project root.
   Reruns show determinism, not correctness; the autonomous log says this itself.
 
 ### What the record shows
-- **The code faults were found by the agent.** Errors 1 and 4 were found from its own output or a crash.
+- **The code faults were found by the agent.** Errors 1 and 4 were found from its own output or a crash. Error 5, a privacy problem in a report, was missed by the agent's reading of that output and was found only in the final review.
 - **The faults of reasoning were found by the human.** The attribution (error 2) and the proposed rules (error 3) were found in review. Numerical checks alone would not establish whether those statements followed the plan.
 - **The human checks recorded no calculation discrepancies.** Each states its limits: for example, recomputing from saved predictions doesn't verify the model fit or the train/test split.
 - **The two runs are not fully independent.** As the comparison document notes, the autonomous run could see earlier findings in the retained documentation, and both runs share the same plan.
@@ -195,16 +212,16 @@ All checks below were read-only, on 28 November. The agent did not restore, move
 ## Implications for checking future agent work
 
 1. **Review conclusions and proposed rules, not only numbers.** The two errors found by the human were statements and rules. Numerical checks test whether code computes what it says, not whether a claim or rule follows the plan.
-2. **Review proposals against the plan before running.** Error 3 was fixed before any code existed.
+2. **Review proposals against the plan before running.** Error 3 was fixed before the prediction script was written.
 3. **Check that corrections reach the mistake log.** Error 3 was absent from the agent-written log for 15 days. A brief human check that each correction has an entry would close this gap.
 4. **Label every check by kind and keep a saved record.** The autonomous run's labelled tables (independent, consistency, rerun) show what each check covers. The guided run's in-script assertions leave no comparable record.
 5. **Record which run and which file each human check uses.**
-   - `user_checks.md` says only `by_hand_checks.ipynb`, and two copies of that notebook exist. The MAE check is only in the autonomous-run copy.
-   - The peak check doesn't record which run's files it used.
+   - Two copies of `by_hand_checks.ipynb` exist, and the MAE check is only in the autonomous-run copy. `user_checks.md` originally named only `by_hand_checks.ipynb`; the human's current working copy now links `autonomous_run/by_hand_checks.ipynb` for that check.
+   - The peak check now records that it used the guided run's files.
 
 ## Limits of the evidence
 
-- Four errors are documented. No pattern or rate can be inferred from so few, and undetected errors are not in any record.
-- Errors 1, 2 and 4 rest mainly on agent-written logs. Error 3 rests on transcript excerpts stored outside the repository.
-- For the peak check, the run is known from the human's statement in conversation, not yet from `user_checks.md`.
+- Five errors are documented. No pattern or rate can be inferred from so few, and undetected errors are not in any record.
+- Errors 1, 2 and 4 rest mainly on agent-written logs. Error 3 rests on transcript excerpts stored outside the repository. Error 5 is documented by the change to the committed report.
+- For the peak check, the run (guided) was first known from the human's statement in conversation. It is now also recorded in `user_checks.md`.
 - The autonomous MAE check's evidence is the saved output in `autonomous_run/by_hand_checks.ipynb`. That copy was absent at the first check on 28 November and present at the second, and the reason is not shown by the files (see "Notebook status").

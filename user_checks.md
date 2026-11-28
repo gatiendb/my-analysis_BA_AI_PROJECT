@@ -140,5 +140,7 @@ This check verifies the peak arithmetic and the application of the support crite
   All five values matched the agent’s results to eight decimal places.
   ⇒ CHECK ✓
 
+  The checks were based on the [result table](autonomous_run/results/04_prediction_mae.csv) and conducted in the [autonomous run's notebook](autonomous_run/by_hand_checks.ipynb).  
+
 - **Limits:** This checks the error arithmetic using saved predictions. It does not independently verify model fitting, train/test separation, or confidence intervals.
 - **Follow-up:** No discrepancy found in the quantities checked.

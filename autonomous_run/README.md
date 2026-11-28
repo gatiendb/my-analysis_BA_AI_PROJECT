@@ -50,8 +50,8 @@ Run the scripts in `src/` in number order. Every file in `data/derived/` and `re
 | `results/` | Every table and figure. Each file is named after the script that made it. |
 | `AGENTS.md` | Standing rules for the AI agent that writes the code |
 | `mistakes.md` | Where the agent went wrong, and how it was found |
-| `user_checks.md` | Checks the human made by hand |
-| `by_hand_checks.ipynb` | Notebook where the human checks the agent's statements |
+| [`../user_checks.md`](../user_checks.md) | Checks the human made by hand, for both runs. This folder has no local `user_checks.md`. |
+| [`by_hand_checks.ipynb`](by_hand_checks.ipynb) | The human's notebook in this folder. It contains the autonomous-run MAE check, in the section "Autonomous Run - MAE Check". |
 
 ## How results are checked
 
@@ -60,11 +60,13 @@ The code is written by an AI agent (Claude Code) following [`AGENTS.md`](AGENTS.
 - The test is fixed in `plan.md` before results are seen. Any change is dated and explained there.
 - Any analysis that isn't in the plan is labelled **exploratory** in its file name.
 - The agent logs its own errors in `mistakes.md` before fixing them.
-- The human checks the agent's claims independently in `user_checks.md` and `by_hand_checks.ipynb`. The agent never edits these files.
+- The human checks the agent's claims independently. The record is in [`../user_checks.md`](../user_checks.md), and the work is in this folder's [`by_hand_checks.ipynb`](by_hand_checks.ipynb) and the root [`../by_hand_checks.ipynb`](../by_hand_checks.ipynb). The agent never edits these files.
 
 ## Status
 
-Status after the autonomous run of 2026-11-24 (see `autonomous_analysis.md` and `autonomous_run_log.md`; not yet checked by the human):
+Status after the autonomous run of 2026-11-24 (see `autonomous_analysis.md` and `autonomous_run_log.md`). At that time, no result had been checked by the human.
+
+_Update 2026-11-28:_ the human has since checked the three test MAEs and the two improvements in `results/04_prediction_mae.csv`, recomputing them from saved predictions in [`by_hand_checks.ipynb`](by_hand_checks.ipynb). The check is recorded in [`../user_checks.md`](../user_checks.md). It covers the MAE arithmetic only, not the model fit, the split or the intervals.
 
 - [x] Project set up
 - [x] Plan written (`plan.md`, 12 November 2026, amended 13 November 2026)

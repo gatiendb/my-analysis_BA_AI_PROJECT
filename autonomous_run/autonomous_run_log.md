@@ -257,7 +257,7 @@ All the checks were written and run by the agent. None was done by the human.
 - **Split itself (rerun).** Regenerating the split from seed stream 1 in separately written code reproduces the saved split. This is a rerun of the specified procedure, not an independent test of it.
 - **Training-only quantities (independent, from training rows only).** The style ABV means, b1, b2, all style intercepts (refitted by within-style demeaning), the grand-mean and style-mean baselines, and every test prediction match 04. If 04 had used test rows anywhere, these would differ.
 - **MAE (independent).** The three test MAEs and the number of predictions outside 0–5 (0) match.
-- **Bootstrap (independent re-implementation).** The 2,000 bootstrap MAEs were rebuilt by explicit review-level resampling instead of beer weights, using the same seed stream. All 6,000 values match exactly. All ten percentile interval bounds and the three verdicts match.
+- **Bootstrap (independent re-implementation).** The 2,000 bootstrap MAEs were rebuilt by explicit review-level resampling instead of beer weights, using the same seed stream. All 6,000 values agree within numerical tolerance: the largest absolute difference saved in `results/06_verify_prediction.csv` is 2.1 × 10⁻¹³. All ten percentile interval bounds agree within numerical tolerance (largest difference 1.9 × 10⁻¹³), and the three verdicts match. _(Wording revised 2026-11-28. It originally said the values "match exactly", but the saved check records small nonzero floating-point differences. This is agreement between two implementations, not a byte-identical rerun.)_
 
 ### Reproducibility
 

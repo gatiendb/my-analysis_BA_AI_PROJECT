@@ -6,30 +6,14 @@ _Made by `src/00_exploratory_data_report.py` from `data/raw/beer_reviews.csv`. T
 
 **One row = one review**: one person scoring one beer at one moment. Each row includes the review (who, when, five scores) and information about the beer (name, style, alcohol %, brewery). The beer information is repeated on every review of that beer.
 
-Here is the first row, shown as a list:
-
-| column | value |
-|---|---|
-| brewery_id | 10325 |
-| brewery_name | Vecchio Birraio |
-| review_time | 1234817823 |
-| review_overall | 1.5 |
-| review_aroma | 2 |
-| review_appearance | 2.5 |
-| review_profilename | stcules |
-| beer_style | Hefeweizen |
-| review_palate | 1.5 |
-| review_taste | 1.5 |
-| beer_name | Sausa Weizen |
-| beer_abv | 5 |
-| beer_beerid | 47986 |
+The 13 columns are described in section 3. No individual review is reproduced here, to avoid exposing reviewer identities.
 
 ## 2. Table shape
 
 - **Rows:** 1,586,614 (one per review)
 - **Columns:** 13
 - **File size on disk:** 180 MB
-- **Memory used once loaded into pandas:** 541 MB
+- **Memory used once loaded into pandas:** 278 MB
 
 ## 3. What each column means
 
@@ -43,7 +27,7 @@ Here is the first row, shown as a list:
 | review_overall | Reviewer's overall score for the beer (0–5). | float64 | 1.5 | 10 | 0 to 5 |
 | review_aroma | Score for how the beer smells (0–5). | float64 | 2 | 9 | 1 to 5 |
 | review_appearance | Score for how the beer looks: colour, clarity, foam (0–5). | float64 | 2.5 | 10 | 0 to 5 |
-| review_profilename | Username of the person who wrote the review. | str | stcules | 33,387 | (text) |
+| review_profilename | Username of the person who wrote the review. | str | (not shown: username) | 33,387 | (text) |
 | beer_style | Style/category of beer, e.g. 'American IPA'. | str | Hefeweizen | 104 | (text) |
 | review_palate | Score for mouthfeel: body, carbonation, texture (0–5). | float64 | 1.5 | 9 | 1 to 5 |
 | review_taste | Score for how the beer tastes (0–5). | float64 | 1.5 | 9 | 1 to 5 |
@@ -160,14 +144,13 @@ The 10 most-reviewed beers:
 
 - Of those extra rows, 7 also share the same `review_time`. These look like true double entries rather than a re-review later.
 
-Example (one reviewer, one beer, several rows):
+How many reviews each repeated (reviewer, beer) pair has (counts only; no individual reviewer is shown):
 
-| review_profilename | beer_name | date | review_overall | review_taste |
-|---|---|---|---|---|
-| johnmichaelsen | Sculpin India Pale Ale | 2009-06-15 | 5 | 5 |
-| johnmichaelsen | Sculpin India Pale Ale | 2009-06-04 | 5 | 4.5 |
-| johnmichaelsen | Sculpin India Pale Ale | 2008-10-06 | 5 | 4.5 |
-| johnmichaelsen | Sculpin India Pale Ale | 2010-06-30 | 5 | 4.5 |
+| reviews of the same beer by the same person | pairs |
+|---|---|
+| 2 | 13,784 |
+| 3 | 468 |
+| 4 | 22 |
 
 ### 5d. Do the IDs line up with the names?
 

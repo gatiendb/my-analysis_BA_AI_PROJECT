@@ -19,7 +19,7 @@ From [`plan.md`](plan.md):
 
 ## Data and cleaning
 
-**Data:** `Kaggle_Beer_Reviews` (Hugging Face), 1,586,614 reviews and 13 columns. See [`data/README.md`](data/README.md) and [`results/00_exploratory_data_report.md`](results/00_exploratory_data_report.md).
+**Data:** `Kaggle_Beer_Reviews` (Hugging Face), 1,586,614 reviews and 13 columns. See [`data/README.md`](data/README.md) and [`results/00_exploratory_data_report.md`](results/00_exploratory_data_report.md). That report was regenerated on 28 November 2026 to remove reviewer usernames. Its counts are unchanged, and no analysis below uses it.
 
 **Cleaning** follows `plan.md`; full log in [`results/01_clean_log.csv`](results/01_clean_log.csv), made by [`src/01_clean.py`](src/01_clean.py).
 
@@ -79,12 +79,27 @@ Of the three conditions:
 
 Under the pre-set rules the primary result is **inconclusive**: the data neither support nor contradict the inverted U.
 
-**Effect size** (arithmetic on the saved coefficients): the fitted overall rating is about 0.06 points lower at the 1st percentile of cABV, and about 0.04 points higher at the peak, than at the style's mean ABV. These are small differences on a 0–5 scale.
+**Effect size** (arithmetic on the saved coefficients, fitted value = b1·c + b2·c²):
+
+- **Relative to cABV = 0** (a beer at its style's mean ABV): the fitted overall rating is 0.063 points lower at the 1st percentile of cABV (P1 = −2.41) and 0.038 points higher at the peak (+3.78).
+- **Endpoint to endpoint:** the fitted difference from P1 to P99 (+5.30) is 0.095 points.
+
+These are differences of hundredths of a rating point on a 0–5 scale.
 
 ### Exploratory: the other four ratings, **"contradicts: increasing"**
 - For aroma, appearance, palate and taste, b2 is also negative, but the peaks lie far to the right (+7.7 to +9.1), beyond the observed range.
 - The fitted slope's interval is above 0 at both ends of the observed range.
-- Under the rules each is classified as **increasing**: within a style, stronger beers get somewhat higher ratings on these four dimensions across the observed range ([`results/03_association_peaks.csv`](results/03_association_peaks.csv)).
+- Under the rules each is classified as **increasing**: within a style, stronger beers get higher ratings on these four dimensions across the observed range ([`results/03_association_peaks.csv`](results/03_association_peaks.csv)).
+- **Effect size** (arithmetic on the saved coefficients): the fitted differences from P1 to P99 are larger than for overall rating:
+
+  | Rating | P1 to P99 | At P1, relative to cABV = 0 | At P99, relative to cABV = 0 |
+  |---|---|---|---|
+  | Aroma | 0.397 | −0.167 | +0.230 |
+  | Appearance | 0.205 | −0.092 | +0.114 |
+  | Palate | 0.356 | −0.158 | +0.199 |
+  | Taste | 0.371 | −0.164 | +0.208 |
+
+  These ratings are exploratory.
 
 ### Exploratory sensitivity check: without the 116 flagged beers
 Source: [`results/03_association_exploratory_sensitivity.csv`](results/03_association_exploratory_sensitivity.csv).

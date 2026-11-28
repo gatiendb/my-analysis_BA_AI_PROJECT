@@ -44,6 +44,40 @@ Report the improvement in rating points as well as its uncertainty.
 […]
 ```
 
+## Excerpts 3–5: what happened next (added 2026-11-28)
+
+These excerpts were extracted the same way, read-only and by exact text. They support the order of events stated below.
+
+**Excerpt 3: the human's approval of the revised proposal**
+- Transcript line 1176, user message, uuid `2efe1e86-fadd-4c15-bc22-d6946e8fbef7`, timestamp 2026-11-13T14:11:34.531Z
+
+```
+Approve and run
+```
+
+**Excerpt 4: the corrected rules appended to `plan.md`**
+- Transcript line 1182, assistant tool call (Bash), uuid `5e451864-f059-4cd7-b068-aa12969cabfc`, timestamp 2026-11-13T14:15:12.426Z
+- First two lines of the command:
+
+```
+git status --short && cat >> plan.md <<'EOF'
+2026-11-13 - Made the prediction analysis precise, agreed with the user before any prediction result was seen. Eligibility, beer-level split and training-only calculations are unchanged.
+```
+
+**Excerpt 5: the prediction script first written**
+- Transcript line 1199, assistant tool call (Write), uuid `80c2b961-ca20-4ff7-9cd3-26d28e3ba1cb`, timestamp 2026-11-13T14:20:09.606Z
+- Target path:
+
+```
+/Users/gatiendebiolley/my-analysis/src/04_prediction.py
+```
+
+- Transcript line 1208, tool result, uuid `154c714c-778f-40f0-a6aa-8d4cc3a32ad7`:
+
+```
+File created successfully at: /Users/gatiendebiolley/my-analysis/src/04_prediction.py (file state is current in your context — no need to Read it back)
+```
+
 ## Plan wording the proposal referred to
 
 From [`plan.md`](../plan.md), "What would count as support — and what would not", Prediction, lines 70 and 72:
@@ -59,9 +93,16 @@ Acceptable error alone does not establish that ABV and style are useful predicto
 ## What the excerpts establish, and what they don't
 
 **They establish:**
-- What the agent proposed for the accuracy and baseline rules.
-- That the human asked for both to be changed, four and a half minutes later, before any prediction code was written. `src/04_prediction.py` was created after a further approval message.
+- What the agent proposed for the accuracy and baseline rules (excerpt 1, 14:00:21 UTC).
+- That the human asked for both to be changed 4 minutes 36 seconds later (excerpt 2, 14:04:57 UTC).
+- The order of the next steps:
+  - the human approved the revised proposal (excerpt 3, 14:11:34);
+  - the corrected rules were appended to `plan.md` (excerpt 4, 14:15:12);
+  - `src/04_prediction.py` was then written for the first time, and the tool reported "File created" (excerpt 5, 14:20:09).
+
+  So the prediction script did not exist, as a file written in this session, until after the correction and the plan update.
 
 **They don't establish:**
 - Why the agent proposed these rules.
+- That no prediction code existed anywhere else, for example outside this session. The transcript covers this session only.
 - Whether the `plan.md` phrase "performs equally well or better" was itself ambiguous enough to invite proposal 4. The plan uses that phrase, and the proposal applied it to "interval includes 0". The human's correction is what rules that reading out.

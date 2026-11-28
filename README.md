@@ -27,7 +27,10 @@ These come from the guided run, [`analysis.md`](analysis.md). The autonomous run
   - Test MAE is 0.505, which is **limited accuracy** under the 0.5 threshold. The 95% interval (0.495–0.515) includes 0.5, so the classification is uncertain.
   - The model beats predicting the overall mean by 0.044 points.
   - Its difference from predicting each style's mean is uncertain (+0.00004 points), so no added value from ABV is shown.
-- **Effect sizes are small** (hundredths of a rating point), and all results are associations, not causes.
+- **Effect sizes,** computed as arithmetic on the saved coefficients (see [`analysis.md`](analysis.md)):
+  - **Overall rating:** differences are in the hundredths of a rating point. Compared with a beer at its style's mean ABV, the fitted rating is 0.063 lower at the 1st percentile of centred ABV (P1) and 0.038 higher at the peak. From P1 to P99 the fitted difference is 0.095.
+  - **Exploratory ratings:** the fitted P1-to-P99 differences are larger: aroma 0.397, appearance 0.205, palate 0.356 and taste 0.371 points (on a 0–5 scale).
+- All results are associations, not causes.
 
 ## Documents for reviewers
 
@@ -170,3 +173,15 @@ uv run python src/07_check_reproducible.py
 - **Runtime:** `autonomous_run/src/03_association.py` takes about 7 minutes; the other scripts take seconds to about a minute.
 - **The two runs' standard errors differ by 0.0035%,** from how a default small-sample correction counts parameters. No verdict changes ([`workflow_comparison.md`](workflow_comparison.md)).
 - **The evidence for one documented error** (`evidence/prediction_rule_corrections.md`) quotes a session transcript kept outside the repository.
+
+### Original outputs and revised presentation files
+- **Revised presentation file (guided run):** `results/00_exploratory_data_report.md` was regenerated on 28 November 2026, after removing reviewer usernames from its script (see [`mistakes.md`](mistakes.md)). It is a descriptive report that no analysis reads.
+  - In the same regeneration, its "memory used" line changed from 541 MB to 278 MB with no change to that code. This figure depends on the software environment. *Inferred:* `pyarrow` was added after the first report and changes how pandas stores text.
+  - No saved hash record covers this file.
+- **Original outputs:** all other guided-run result files are as produced on 13 November 2026.
+- **Autonomous run:** no output was regenerated. Its hash record `autonomous_run/results/07_check_reproducible.csv` still describes the files as they are.
+- **Wording revisions:** on 28 November, effect-size wording and verification wording in the reports were revised. Each revision is dated in place. No estimate, sample or verdict changed.
+
+## Compliance
+
+The student confirms that the instructor approved the use of Claude Code for this project. No written record of that approval is included in this repository.

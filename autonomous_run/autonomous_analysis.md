@@ -1,6 +1,10 @@
 # ABV and beer ratings: autonomous analysis
 
-_Written by the agent (Claude Code, model `claude-opus-5-5`) on 2026-11-24 from its own computations in this copy of the project. No result here has been checked by the human. How the run went is described in [`autonomous_run_log.md`](autonomous_run_log.md)._
+_Written by the agent (Claude Code, model `claude-opus-5-5`) on 2026-11-24 from its own computations in this copy of the project. At the time of writing, no result here had been checked by the human. How the run went is described in [`autonomous_run_log.md`](autonomous_run_log.md)._
+
+> **Update, 2026-11-28 (after the run).**
+> - **Human check:** the human checked the MAE arithmetic of the prediction results. The three test MAEs and both improvements in [`results/04_prediction_mae.csv`](results/04_prediction_mae.csv) were recomputed from the saved test predictions in [`by_hand_checks.ipynb`](by_hand_checks.ipynb), section "Autonomous Run - MAE Check". All five values matched to eight decimal places. The record is in [`../user_checks.md`](../user_checks.md). This check covers the error arithmetic only, not the model fit, the train/test split or the confidence intervals. No other result in this report has been checked by the human.
+> - **Reporting corrections:** on the same date, effect-size wording was added or revised in sections 4, 5 and 8. These are arithmetic on the reported coefficients. No estimate, sample or verdict changed.
 
 ## 1. Question and prior expectation
 
@@ -95,6 +99,7 @@ The estimated curve does bend downward. Within a style, ratings rise with ABV ab
 
 - At P1 (−2.41), the fitted overall rating is about 0.06 points below a style-average-ABV beer.
 - At the peak, it is about 0.04 points above.
+- _Added 2026-11-28:_ from P1 to P99 (endpoint to endpoint), the fitted difference is 0.095 points.
 
 That is small next to the rating's standard deviation of 0.72 ([`results/00_exploratory_data_report.md`](results/00_exploratory_data_report.md)). These differences are arithmetic on the reported coefficients, not a separate analysis.
 
@@ -108,6 +113,17 @@ That is small next to the rating's standard deviation of 0.72 ([`results/00_expl
 | appearance | 0.033 [0.025, 0.040] | −0.0021 [−0.0031, −0.0011] | 7.65 [4.72, 10.59] | 0.010 [0.001, 0.019] | contradicts: increasing |
 | palate | 0.057 [0.047, 0.066] | −0.0036 [−0.0050, −0.0022] | 7.80 [5.24, 10.36] | 0.018 [0.006, 0.031] | contradicts: increasing |
 | taste | 0.059 [0.048, 0.070] | −0.0037 [−0.0053, −0.0022] | 7.92 [5.08, 10.76] | 0.020 [0.005, 0.034] | contradicts: increasing |
+
+_Added 2026-11-28._ The fitted differences from P1 to P99, endpoint to endpoint, are arithmetic on the coefficients above:
+
+| Rating | P1 to P99 |
+|---|---|
+| aroma | 0.397 |
+| appearance | 0.205 |
+| palate | 0.356 |
+| taste | 0.371 |
+
+These are several times the overall-rating difference (0.095).
 
 The fitted curves for all five ratings, with 95% bands over the P1–P99 range, are in [`results/03_association_curves.png`](results/03_association_curves.png).
 
@@ -159,7 +175,7 @@ From [`results/04_prediction_mae.csv`](results/04_prediction_mae.csv) (figure: [
 - **Association, not causation.** ABV goes together with many other features of a beer (brewery, price, ageing, hype, who chooses to review it). The within-style design removes average style differences, not these.
 - **Who reviews what.** Reviewers choose which beers to review. Strong beers may be reviewed mostly by enthusiasts who rate generously, so the curves describe this platform's reviewers, not drinkers in general.
 - **Sensitivity to extremes.** The primary verdict depends on the beers at the extremes of ABV within their styles: removing 0.12% of reviews moves the overall-rating verdict from inconclusive to supporting. A quadratic is a rigid shape, and a few far-out points can pull its curvature.
-- **Effect size.** Even where the association is statistically clear, the fitted differences are a few hundredths to about a tenth of a rating point across the observed range.
+- **Effect size** (revised 2026-11-28). For overall rating, the fitted differences are in the hundredths of a rating point: 0.095 from P1 to P99. For the four exploratory ratings, the P1-to-P99 differences are larger: 0.205 (appearance) to 0.397 (aroma). The original wording, "a few hundredths to about a tenth", understated these exploratory differences.
 - **Uncertainty assumptions.** Clustered standard errors assume many clusters, which holds here (49,012 beers and 33,244 reviewer clusters). The two-way clustering does not model any other dependence, for example over time. The prediction intervals ignore retraining variability and dependence through shared reviewers (`plan.md`).
 - **Choices fixed by the plan.** Zero ratings are kept, although the platform's rating scale is unconfirmed (7 reviews). The ABV values are as recorded; one flagged beer at 0.01% looks doubtful (see `data/README.md`) and is kept.
 - **A single split.** The prediction result is for one random split at a fixed seed. With 3,433 test beers, the bootstrap intervals are narrow, but another split could give a slightly different MAE around the 0.5 threshold.
