@@ -1,0 +1,13 @@
+step,reason,rows_before,rows_removed,rows_after,note
+0_raw,Raw file,1586614,0,1586614,
+1_beer_abv,Missing ABV,1586614,67785,1518829,
+1_beer_style,Missing beer style,1518829,0,1518829,
+1_beer_name,Missing beer name,1518829,0,1518829,
+1_beer_beerid,Missing beer ID,1518829,0,1518829,
+2_ratings,A rating missing or outside 0-5,1518829,0,1518829,7 rows with at least one rating equal to 0 retained (plan.md)
+3_abv_check,"Unusual ABV (<= 0.5% or > 20%) flagged, not removed",1518829,0,1518829,1767 rows in 116 beers flagged; no ABV <= 0 or >= 100
+4a_not_latest,Older review of a named reviewer-beer pair,1518829,14435,1504394,
+4b_tied_identical,Identical copy of a tied latest review (one copy kept),1504394,0,1504394,0 pairs
+4c_tied_conflicting,"Tied latest reviews that conflict (all excluded, no older substitute)",1504394,12,1504382,6 pairs
+5_anonymous,"Anonymous reviews kept, one reviewer each",1504382,0,1504382,336 anonymous reviews
+6_final,Cleaned sample,1504382,0,1504382,49012 beers; 104 styles; 32908 named reviewers

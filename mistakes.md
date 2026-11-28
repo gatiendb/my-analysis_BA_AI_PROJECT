@@ -24,3 +24,13 @@ Where the agent went wrong, and how it was found. Newest at the bottom. Never de
 - **How it was found:** Noticed by the human when reviewing the report, before committing.
 - **Impact:** The chat summary of the association results only. No number, file or verdict was wrong. `plan.md` and the result files describe the check correctly, as removing all 116 flagged beers. The claim was not written into any project file.
 - **Fix:** Corrected the report. The sensitivity result is now described as "removing the 116 flagged beers (both the lowest and the highest ABV)", with no attribution to either group. Separating the two groups would need new exploratory checks, which have to be agreed with the human first (AGENTS.md rule 6).
+
+## 2026-11-13 (logged late, on 2026-11-28) — Prediction proposal departed from the plan's decision rules
+
+- **What went wrong:** The agent's first proposal for the prediction analysis included two decision rules that did not match `plan.md`:
+  - **Accuracy:** it proposed classifying MAE by its 95% interval ("acceptable" only if the upper end was ≤ 0.5). The plan applies the 0.5 threshold to the measured test MAE.
+  - **Baselines:** it proposed that an improvement interval including zero means the baseline "does equally well or better". An interval including zero only shows that the difference is uncertain; it is not evidence of equal performance.
+- **How it was found:** The human reviewed the proposal and sent written corrections on 2026-11-13, before any prediction code was written or run. The request said to keep the agreed threshold, report the interval separately, and "Correct the baseline verdicts".
+- **Impact:** None on any script, result or verdict. The corrected rules were written into `plan.md` (change log, 2026-11-13, prediction) and implemented in `src/04_prediction.py`.
+- **Fix:** The rules were replaced with the plan's threshold on the measured MAE, plus a separate note when the interval includes 0.5. Improvement verdicts became three-way: above 0, below 0, or uncertain.
+- **Logging note:** This entry should have been made on 2026-11-13, when the error was found (AGENTS.md rule 8). It was added on 2026-11-28, after `error_analysis.md` identified the gap.

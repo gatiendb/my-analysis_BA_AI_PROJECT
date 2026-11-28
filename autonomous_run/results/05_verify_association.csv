@@ -1,0 +1,98 @@
+kind,sample,rating,check,value_03,value_05,abs_diff,pass
+independent,main,all,max |centred ABV (03) - centred ABV (plain Python)|,0.0,0.0,0.0,True
+independent,main,all,max |mean of centred ABV over distinct beers within style|,0.0,1.3640345949263237e-15,1.3640345949263237e-15,True
+independent,main,all,P1 of centred ABV,-2.408333333333333,-2.408333333333333,0.0,True
+independent,main,all,P99 of centred ABV,5.296108843537416,5.296108843537416,0.0,True
+independent,main,review_overall,b1,0.01985914130241013,0.01985914130240726,2.869232629265639e-15,True
+independent,main,review_overall,b2,-0.0026242327064650525,-0.0026242327064692553,4.202801301422809e-15,True
+independent,main,review_overall,"SE(b1), two-way clustered",0.00519735249414782,0.005197352494151646,3.8267999880048365e-15,True
+independent,main,review_overall,"SE(b2), two-way clustered",0.0007609067885854753,0.000760906788587747,2.271620391791629e-15,True
+independent,main,review_overall,"Cov(b1, b2)",-1.6770934244951063e-06,-1.6770934244942891e-06,8.171750358635863e-19,True
+independent,main,review_overall,peak,3.783799594732053,3.7837995947254464,6.6067151749393815e-12,True
+independent,main,review_overall,"SE(peak), numerical gradient",1.1237607226186945,1.1237607226262187,7.524203482489611e-12,True
+independent,main,review_overall,verdict re-derived from the plan.md rules,inconclusive,inconclusive,,True
+independent,main,review_aroma,b1,0.06123577015790617,0.06123577015791827,1.2101430968414206e-14,True
+independent,main,review_aroma,b2,-0.0033786485781231086,-0.0033786485781269735,3.864963904476326e-15,True
+independent,main,review_aroma,"SE(b1), two-way clustered",0.004942393661765975,0.004942393661769002,3.0270924655795284e-15,True
+independent,main,review_aroma,"SE(b2), two-way clustered",0.0006993181421699546,0.0006993181421717276,1.7729958126655454e-15,True
+independent,main,review_aroma,"Cov(b1, b2)",-1.7661103868651371e-06,-1.7661103868632508e-06,1.886342373535327e-18,True
+independent,main,review_aroma,peak,9.062169199012049,9.062169199003472,8.57625082062441e-12,True
+independent,main,review_aroma,"SE(peak), numerical gradient",1.6282435631493755,1.6282435631604713,1.109579095270874e-11,True
+independent,main,review_aroma,verdict re-derived from the plan.md rules,contradicts: increasing,contradicts: increasing,,True
+independent,main,review_appearance,b1,0.03282429591759518,0.03282429591759932,4.142519660632615e-15,True
+independent,main,review_appearance,b2,-0.0021447960582697254,-0.0021447960582743866,4.661201979949681e-15,True
+independent,main,review_appearance,"SE(b1), two-way clustered",0.0038914803964193068,0.0038914803964221058,2.7989763284885782e-15,True
+independent,main,review_appearance,"SE(b2), two-way clustered",0.0005096236741703516,0.0005096236741723073,1.9557922989466014e-15,True
+independent,main,review_appearance,"Cov(b1, b2)",-1.1358857101323602e-06,-1.1358857101338135e-06,1.4532967792515658e-18,True
+independent,main,review_appearance,peak,7.65207857200082,7.652078571985156,1.566480278825111e-11,True
+independent,main,review_appearance,"SE(peak), numerical gradient",1.4964588063009505,1.4964588062382047,6.27458085489252e-11,True
+independent,main,review_appearance,verdict re-derived from the plan.md rules,contradicts: increasing,contradicts: increasing,,True
+independent,main,review_palate,b1,0.05673932644946054,0.056739326449470585,1.0047518372857667e-14,True
+independent,main,review_palate,b2,-0.003635562358407022,-0.0036355623584107205,3.698430450782553e-15,True
+independent,main,review_palate,"SE(b1), two-way clustered",0.004849676915945836,0.004849676915948294,2.4572358037211472e-15,True
+independent,main,review_palate,"SE(b2), two-way clustered",0.0007149878068546105,0.0007149878068563231,1.7126057516581028e-15,True
+independent,main,review_palate,"Cov(b1, b2)",-1.8524858342174898e-06,-1.852485834216398e-06,1.0918254690107931e-18,True
+independent,main,review_palate,peak,7.803376872116389,7.803376872109832,6.5565330942263245e-12,True
+independent,main,review_palate,"SE(peak), numerical gradient",1.3062628212816423,1.3062628213049106,2.3268276194698956e-11,True
+independent,main,review_palate,verdict re-derived from the plan.md rules,contradicts: increasing,contradicts: increasing,,True
+independent,main,review_taste,b1,0.0589677747600066,0.05896777476001712,1.0519363158323358e-14,True
+independent,main,review_taste,b2,-0.003722247326513906,-0.0037222473265176494,3.74353326115795e-15,True
+independent,main,review_taste,"SE(b1), two-way clustered",0.005529288481882043,0.005529288481885005,2.962040335230398e-15,True
+independent,main,review_taste,"SE(b2), two-way clustered",0.0007903081703135124,0.0007903081703153583,1.8458541986565713e-15,True
+independent,main,review_taste,"Cov(b1, b2)",-2.229536492409471e-06,-2.229536492407703e-06,1.768181277393352e-18,True
+independent,main,review_taste,peak,7.9209909481261205,7.920990948119567,6.553868558967224e-12,True
+independent,main,review_taste,"SE(peak), numerical gradient",1.4510105404265798,1.4510105403290343,9.75455272111958e-11,True
+independent,main,review_taste,verdict re-derived from the plan.md rules,contradicts: increasing,contradicts: increasing,,True
+consistency,exploratory sensitivity,all,reviews after removing flagged beers,1502620,1502620,,True
+independent,exploratory sensitivity,all,P1 of centred ABV,-2.3516236162361626,-2.3516236162361626,0.0,True
+independent,exploratory sensitivity,all,P99 of centred ABV,5.126351351351351,5.126351351351351,0.0,True
+independent,exploratory sensitivity,review_overall,b1,0.03463714867335039,0.03463714867332554,2.4848179069891785e-14,True
+independent,exploratory sensitivity,review_overall,b2,-0.00805923185724694,-0.008059231857229603,1.733682641891221e-14,True
+independent,exploratory sensitivity,review_overall,"SE(b1), two-way clustered",0.005421572451169406,0.0054215724511731825,3.776493007201509e-15,True
+independent,exploratory sensitivity,review_overall,"SE(b2), two-way clustered",0.0015621332724221402,0.0015621332724223757,2.3548871186385156e-16,True
+independent,exploratory sensitivity,review_overall,"Cov(b1, b2)",-5.459251955090858e-06,-5.459251955054456e-06,3.640208794120081e-17,True
+independent,exploratory sensitivity,review_overall,peak,2.1489112912295933,2.1489112912326744,3.0810909379397344e-12,True
+independent,exploratory sensitivity,review_overall,"SE(peak), numerical gradient",0.325594549810615,0.3255945497757513,3.4863667508489016e-11,True
+independent,exploratory sensitivity,review_overall,verdict re-derived from the plan.md rules,supports inverted U,supports inverted U,,True
+independent,exploratory sensitivity,review_aroma,b1,0.07298483233219379,0.07298483233217652,1.7263968032921184e-14,True
+independent,exploratory sensitivity,review_aroma,b2,-0.007511294074974749,-0.00751129407495668,1.8068879725774423e-14,True
+independent,exploratory sensitivity,review_aroma,"SE(b1), two-way clustered",0.005330470910661543,0.005330470910669496,7.952839775615672e-15,True
+independent,exploratory sensitivity,review_aroma,"SE(b2), two-way clustered",0.0012961487205264376,0.0012961487205258079,6.29704621779581e-16,True
+independent,exploratory sensitivity,review_aroma,"Cov(b1, b2)",-4.615617158179083e-06,-4.615617158157404e-06,2.1678961252026563e-17,True
+independent,exploratory sensitivity,review_aroma,peak,4.858339428844633,4.85833942885517,1.0537348771322286e-11,True
+independent,exploratory sensitivity,review_aroma,"SE(peak), numerical gradient",0.6567255721127587,0.6567255721373524,2.4593660441496468e-11,True
+independent,exploratory sensitivity,review_aroma,verdict re-derived from the plan.md rules,inconclusive,inconclusive,,True
+independent,exploratory sensitivity,review_appearance,b1,0.04189364100544408,0.041893641005423164,2.0913826226376386e-14,True
+independent,exploratory sensitivity,review_appearance,b2,-0.005324963763083368,-0.005324963763066307,1.7061005386231898e-14,True
+independent,exploratory sensitivity,review_appearance,"SE(b1), two-way clustered",0.004569096005794367,0.0045690960057985334,4.166805789296291e-15,True
+independent,exploratory sensitivity,review_appearance,"SE(b2), two-way clustered",0.0011565215101612823,0.0011565215101605672,7.151397529714387e-16,True
+independent,exploratory sensitivity,review_appearance,"Cov(b1, b2)",-3.732490089835189e-06,-3.73249008981813e-06,1.705924355770161e-17,True
+independent,exploratory sensitivity,review_appearance,peak,3.933701980836202,3.9337019808468416,1.06394892895878e-11,True
+independent,exploratory sensitivity,review_appearance,"SE(peak), numerical gradient",0.6294287978453778,0.6294287978877169,4.233913220019758e-11,True
+independent,exploratory sensitivity,review_appearance,verdict re-derived from the plan.md rules,inconclusive,inconclusive,,True
+independent,exploratory sensitivity,review_palate,b1,0.06953257774971004,0.06953257774969267,1.73749903353837e-14,True
+independent,exploratory sensitivity,review_palate,b2,-0.008186231175351381,-0.008186231175333592,1.7789589246142157e-14,True
+independent,exploratory sensitivity,review_palate,"SE(b1), two-way clustered",0.005212261923589777,0.005212261923596075,6.297913579533798e-15,True
+independent,exploratory sensitivity,review_palate,"SE(b2), two-way clustered",0.0013138290109993348,0.0013138290109987658,5.689893001203927e-16,True
+independent,exploratory sensitivity,review_palate,"Cov(b1, b2)",-4.5782805711884595e-06,-4.578280571165331e-06,2.312823462477867e-17,True
+independent,exploratory sensitivity,review_palate,peak,4.246922439661342,4.246922439669509,8.167688747562352e-12,True
+independent,exploratory sensitivity,review_palate,"SE(peak), numerical gradient",0.5251543610518261,0.5251543610943671,4.2540970746074436e-11,True
+independent,exploratory sensitivity,review_palate,verdict re-derived from the plan.md rules,inconclusive,inconclusive,,True
+independent,exploratory sensitivity,review_taste,b1,0.07292666547412098,0.07292666547410268,1.830480211850727e-14,True
+independent,exploratory sensitivity,review_taste,b2,-0.008727400127339864,-0.008727400127321405,1.8459192507869204e-14,True
+independent,exploratory sensitivity,review_taste,"SE(b1), two-way clustered",0.006002906098050282,0.0060029060980575895,7.3075226425523e-15,True
+independent,exploratory sensitivity,review_taste,"SE(b2), two-way clustered",0.0014995616388292791,0.001499561638828948,3.3111534347707305e-16,True
+independent,exploratory sensitivity,review_taste,"Cov(b1, b2)",-6.01370969803391e-06,-6.013709698004199e-06,2.971137469083909e-17,True
+independent,exploratory sensitivity,review_taste,peak,4.178029218900339,4.178029218908127,7.787548383930698e-12,True
+independent,exploratory sensitivity,review_taste,"SE(peak), numerical gradient",0.5511383985382681,0.5511383985615262,2.3258173165174867e-11,True
+independent,exploratory sensitivity,review_taste,verdict re-derived from the plan.md rules,inconclusive,inconclusive,,True
+consistency,main,review_overall,b2 CI width = 2 x 1.96 x SE(b2),0.00298269980243913,0.0029826998024391296,4.336808689942018e-19,True
+consistency,main,review_aroma,b2 CI width = 2 x 1.96 x SE(b2),0.0027412767447771444,0.0027412767447771444,0.0,True
+consistency,main,review_appearance,b2 CI width = 2 x 1.96 x SE(b2),0.001997688094085729,0.001997688094085729,0.0,True
+consistency,main,review_palate,b2 CI width = 2 x 1.96 x SE(b2),0.0028027007016406345,0.002802700701640634,4.336808689942018e-19,True
+consistency,main,review_taste,b2 CI width = 2 x 1.96 x SE(b2),0.0030979511010044633,0.003097951101004463,4.336808689942018e-19,True
+consistency,main,review_overall,share below + share above peak (no review exactly at peak),1.0,1.0,0.0,True
+consistency,main,review_aroma,share below + share above peak (no review exactly at peak),1.0,1.0,0.0,True
+consistency,main,review_appearance,share below + share above peak (no review exactly at peak),1.0,1.0,0.0,True
+consistency,main,review_palate,share below + share above peak (no review exactly at peak),1.0,1.0,0.0,True
+consistency,main,review_taste,share below + share above peak (no review exactly at peak),1.0,1.0,0.0,True

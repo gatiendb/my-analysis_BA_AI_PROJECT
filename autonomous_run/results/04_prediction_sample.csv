@@ -1,0 +1,6 @@
+step,reviews,beers,styles
+cleaned reviews,1504382,49012,104
+beers with more than 5 reviews,1440766,17189,104
+styles with more than 10 eligible beers,1439665,17173,102
+train set,1162069,13740,102
+test set,277596,3433,102

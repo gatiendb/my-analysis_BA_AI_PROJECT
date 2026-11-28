@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Raw data is too large for git (172 MB); kept on disk only
+data/raw/*.csv
+
+# OS / editor junk
+.DS_Store
+.Rhistory
+
+# Derived data is rebuilt by the scripts in src/
+data/derived/*.parquet

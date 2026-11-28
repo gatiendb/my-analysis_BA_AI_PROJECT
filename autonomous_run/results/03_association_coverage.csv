@@ -1,0 +1,75 @@
+sample,quantity,value
+main,reviews,1504382.0
+main,beers,49012.0
+main,styles,104.0
+main,named reviewers,32908.0
+main,anonymous reviews (own cluster each),336.0
+main,reviewer clusters,33244.0
+main,styles with a single beer (c = 0 for all its reviews),0.0
+main,reviews with c exactly 0,0.0
+main,ABV min (review level),0.01
+main,ABV max (review level),57.7
+main,centred ABV percentile 0 (reviews),-7.545901639344262
+main,centred ABV percentile 1 (reviews),-2.408333333333333
+main,centred ABV percentile 5 (reviews),-1.4379471544715443
+main,centred ABV percentile 25 (reviews),-0.5205011565150333
+main,centred ABV percentile 50 (reviews),0.03914782608695688
+main,centred ABV percentile 75 (reviews),0.6315114155251145
+main,centred ABV percentile 95 (reviews),2.4186098654708523
+main,centred ABV percentile 99 (reviews),5.296108843537416
+main,centred ABV percentile 100 (reviews),44.15409836065574
+main,centred ABV sd (reviews),1.3973972948554216
+main,reviews with c < P1 or c > P99,29426.0
+main,reviews with c < -3,4183.0
+main,reviews with -3 <= c < -2,25416.0
+main,reviews with -2 <= c < -1,117174.0
+main,reviews with -1 <= c < 0,577654.0
+main,reviews with 0 <= c < 1,512249.0
+main,reviews with 1 <= c < 2,165749.0
+main,reviews with 2 <= c < 3,47137.0
+main,reviews with c >= 3,54820.0
+main,beers with c < -3,248.0
+main,beers with -3 <= c < -2,1040.0
+main,beers with -2 <= c < -1,5385.0
+main,beers with -1 <= c < 0,20125.0
+main,beers with 0 <= c < 1,15614.0
+main,beers with 1 <= c < 2,4096.0
+main,beers with 2 <= c < 3,1409.0
+main,beers with c >= 3,1095.0
+exploratory sensitivity,reviews,1502620.0
+exploratory sensitivity,beers,48896.0
+exploratory sensitivity,styles,104.0
+exploratory sensitivity,named reviewers,32877.0
+exploratory sensitivity,anonymous reviews (own cluster each),336.0
+exploratory sensitivity,reviewer clusters,33213.0
+exploratory sensitivity,styles with a single beer (c = 0 for all its reviews),0.0
+exploratory sensitivity,reviews with c exactly 0,0.0
+exploratory sensitivity,ABV min (review level),0.7
+exploratory sensitivity,ABV max (review level),20.0
+exploratory sensitivity,centred ABV percentile 0 (reviews),-6.596805755395684
+exploratory sensitivity,centred ABV percentile 1 (reviews),-2.3516236162361626
+exploratory sensitivity,centred ABV percentile 5 (reviews),-1.4167791842475381
+exploratory sensitivity,centred ABV percentile 25 (reviews),-0.49928480204342307
+exploratory sensitivity,centred ABV percentile 50 (reviews),0.050985714285714856
+exploratory sensitivity,centred ABV percentile 75 (reviews),0.6315114155251145
+exploratory sensitivity,centred ABV percentile 95 (reviews),2.3916666666666675
+exploratory sensitivity,centred ABV percentile 99 (reviews),5.126351351351351
+exploratory sensitivity,centred ABV percentile 100 (reviews),12.606957585644372
+exploratory sensitivity,centred ABV sd (reviews),1.3257016505576165
+exploratory sensitivity,reviews with c < P1 or c > P99,27354.0
+exploratory sensitivity,reviews with c < -3,3074.0
+exploratory sensitivity,reviews with -3 <= c < -2,21028.0
+exploratory sensitivity,reviews with -2 <= c < -1,119889.0
+exploratory sensitivity,reviews with -1 <= c < 0,570697.0
+exploratory sensitivity,reviews with 0 <= c < 1,516617.0
+exploratory sensitivity,reviews with 1 <= c < 2,169004.0
+exploratory sensitivity,reviews with 2 <= c < 3,48099.0
+exploratory sensitivity,reviews with c >= 3,54212.0
+exploratory sensitivity,beers with c < -3,205.0
+exploratory sensitivity,beers with -3 <= c < -2,1005.0
+exploratory sensitivity,beers with -2 <= c < -1,5362.0
+exploratory sensitivity,beers with -1 <= c < 0,20077.0
+exploratory sensitivity,beers with 0 <= c < 1,15635.0
+exploratory sensitivity,beers with 1 <= c < 2,4110.0
+exploratory sensitivity,beers with 2 <= c < 3,1411.0
+exploratory sensitivity,beers with c >= 3,1091.0

@@ -1,0 +1,42 @@
+kind,check,value_04,value_06,pass
+independent,beers with more than 5 reviews,17189,17189,True
+independent,eligible beers,17173,17173,True
+independent,eligible reviews,1439665,1439665,True
+independent,eligible styles,102,102,True
+independent,"split file lists exactly the eligible beers, once each",True,True,True
+independent,every eligible beer has more than 5 reviews in the cleaned data,True,True,True
+consistency,train and test beers are disjoint,True,True,True
+consistency,no test review belongs to a training beer,True,True,True
+consistency,test reviews cover exactly the test beers,True,True,True
+independent,per-style test count = floor(0.2 n + 0.5) for every style,True,True,True
+independent,every test style has training beers,True,True,True
+rerun,split regenerated from seed 20261113 (stream 1) matches the saved split,True,True,True
+independent,training reviews,1162069,1162069,True
+independent,test reviews,277596,277596,True
+independent,max |training style mean ABV (04) - recomputed from training beers|,0.0,5.329070518200751e-15,True
+independent,b1 (c) refit on training rows by within-style demeaning,0.018303680207067227,0.018303680207161013,True
+independent,b2 (c^2) refit on training rows by within-style demeaning,-0.003603201033483103,-0.0036032010335053286,True
+independent,max |style intercept (04) - refit|,0.0,2.9451996397256153e-12,True
+independent,training grand mean baseline,3.8257263553196927,3.8257263553196927,True
+independent,max |test prediction (04) - recomputed| for model,0.0,2.0323298599578266e-11,True
+independent,max |test prediction (04) - recomputed| for style-mean baseline,0.0,0.0,True
+consistency,model predictions constant within a beer,True,True,True
+independent,"test MAE, model",0.5049128441291616,0.5049128441292693,True
+independent,"test MAE, training-mean baseline",0.548585228810403,0.5485852288104031,True
+independent,"test MAE, training style-mean baseline",0.5049485843639204,0.5049485843639204,True
+independent,model predictions outside 0-5,0.0,0,True
+independent,bootstrap repetitions,2000,2000,True
+independent,"max |bootstrap MAE (04, weights) - (06, explicit resampling)| over 2,000 reps x 3",0.0,2.0827783941967937e-13,True
+independent,"95% CI lower, MAE model: centred ABV + ABV^2 + style",0.49493085801631,0.4949308580164522,True
+independent,"95% CI upper, MAE model: centred ABV + ABV^2 + style",0.5154341402874315,0.5154341402875525,True
+independent,"95% CI lower, MAE baseline: training mean",0.5358094020842423,0.5358094020842422,True
+independent,"95% CI upper, MAE baseline: training mean",0.5635823193507293,0.5635823193507293,True
+independent,"95% CI lower, MAE baseline: training style mean",0.4952451790816838,0.4952451790816838,True
+independent,"95% CI upper, MAE baseline: training style mean",0.5152820672454264,0.5152820672454265,True
+independent,"95% CI lower, improvement over training mean (baseline MAE - model MAE)",0.0350931072764438,0.03509310727635494,True
+independent,"95% CI upper, improvement over training mean (baseline MAE - model MAE)",0.05287171456437285,0.05287171456427994,True
+independent,"95% CI lower, improvement over training style mean (baseline MAE - model MAE)",-0.0009207677934785829,-0.0009207677935691271,True
+independent,"95% CI upper, improvement over training style mean (baseline MAE - model MAE)",0.0008920933041156117,0.0008920933039240857,True
+independent,accuracy verdict,"limited accuracy (> 0.5); 95% CI includes 0.5, so the classification is uncertain","limited accuracy (> 0.5); 95% CI includes 0.5, so the classification is uncertain",True
+independent,"verdict, improvement over training mean (baseline MAE - model MAE)",supports improvement by the model,supports improvement by the model,True
+independent,"verdict, improvement over training style mean (baseline MAE - model MAE)",difference uncertain (not evidence of equal performance),difference uncertain (not evidence of equal performance),True

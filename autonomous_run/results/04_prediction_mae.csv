@@ -1,0 +1,12 @@
+quantity,estimate,ci_lo,ci_hi,verdict
+MAE model: centred ABV + ABV^2 + style,0.5049128441291616,0.49493085801631,0.5154341402874315,"limited accuracy (> 0.5); 95% CI includes 0.5, so the classification is uncertain"
+MAE baseline: training mean,0.548585228810403,0.5358094020842423,0.5635823193507293,
+MAE baseline: training style mean,0.5049485843639204,0.4952451790816838,0.5152820672454264,
+improvement over training mean (baseline MAE - model MAE),0.04367238468124135,0.0350931072764438,0.05287171456437285,supports improvement by the model
+improvement over training style mean (baseline MAE - model MAE),3.5740234758829814e-05,-0.0009207677934785829,0.0008920933041156117,difference uncertain (not evidence of equal performance)
+test reviews with a model prediction outside 0-5,0.0,,,
+test reviews,277596.0,,,
+test beers (bootstrap units),3433.0,,,
+bootstrap repetitions,2000.0,,,
+model prediction range on test (min),0.8965858402066886,,,
+model prediction range on test (max),4.133884506400817,,,

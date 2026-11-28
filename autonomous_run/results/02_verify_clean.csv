@@ -1,0 +1,22 @@
+kind,check,expected,observed,pass
+independent,raw rows read with the csv module,1586614,1586614,True
+independent,retained reviews (plain-Python reimplementation),1504382,1504382,True
+independent,retained raw row numbers identical to 01_clean.parquet,True,True,True
+independent,rows removed for missing ABV,67785,67785,True
+independent,rows with a zero rating retained in the cleaned sample,7,7,True
+robustness,same sample if repeat reviews are resolved BEFORE the row exclusions,True,True,True
+consistency,"log: before - removed = after, and each step starts where the last ended",True,True,True
+consistency,log: total removed = raw - final,82232,82232,True
+consistency,log final row count = parquet rows,1504382,1504382,True
+consistency,no named reviewer-beer pair appears twice,0,0,True
+independent,anonymous reviews with ABV in raw = anonymous reviews retained,336,336,True
+consistency,every anonymous review has its own reviewer_key,336,336,True
+consistency,anonymous reviewer_keys do not collide with named ones,True,True,True
+consistency,one reviewer_key per named reviewer,32908,32908,True
+independent,retained named reviews that are not the latest of their pair,0,0,True
+independent,pairs with conflicting tied latest reviews (log note vs recount),6,6,True
+independent,conflicting-tie pairs with any review retained (older substitutes),0,0,True
+independent,pairs with identical tied latest reviews,0,0,True
+independent,beers flagged for ABV <= 0.5% or > 20%,116,116,True
+independent,"flagged beers still in the cleaned sample (flagged, not removed)",116,116,True
+independent,beers in cleaned sample,49012,49012,True
