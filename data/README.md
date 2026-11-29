@@ -15,9 +15,18 @@ The dataset came without a codebook, so the column meanings below are our readin
 
 The CSV is **not in git**: it is too large for GitHub and is listed in `.gitignore`.
 
+**Recommended:** from the repository root, run:
+
+```bash
+python3 prepare_data.py
+```
+
+It downloads the file from the pinned Hugging Face revision `4859277f4c62e592049b360cf1c593b11fadbc2e` and verifies the SHA-256 above. It places the file here and in `autonomous_run/data/raw/`, and it never overwrites an existing file. If Python's own HTTPS download fails to connect, for example because CA certificates are missing, it retries with the system's `curl`, and applies the same checksum check. See the main [`README.md`](../README.md#getting-the-data).
+
+**By hand:**
 1. Download `beer_reviews.csv` from the link above.
 2. Put it at `data/raw/beer_reviews.csv`. Don't rename or edit it.
-3. Check it is the same file:
+3. Check that it is the same file:
 
 ```bash
 shasum -a 256 data/raw/beer_reviews.csv
