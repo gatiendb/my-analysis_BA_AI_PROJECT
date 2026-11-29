@@ -139,6 +139,14 @@ All recorded in [`user_checks.md`](user_checks.md) at the project root.
 | Peak and the three support criteria for overall rating | **Guided run.** `user_checks.md` states: "I used the guided run’s result files" (added by the human on 28 November). | Calculator | `user_checks.md` only. The values agree with both runs to the precision shown. |
 | Three test MAEs and two improvements | Autonomous run | Code in a notebook section "Autonomous Run - MAE Check", per `user_checks.md` | `user_checks.md`, and `autonomous_run/by_hand_checks.ipynb` cells 11–13. The code reads `data/derived/04_prediction_test_predictions.parquet`, a file only the autonomous run writes. Its saved output matches the five values in `user_checks.md` exactly. |
 
+| Audit of the cleaning rules on 8 raw rows in 5 cases (29 November) | Guided run | **Human:** the keep/exclude decision for each row, applying `plan.md` to the raw rows shown, recorded before seeing the cleaned data. **Agent:** chose the cases (seed 20261129, criteria and one documented case-2 redraw), showed anonymised raw rows, then matched each raw row to the guided cleaned data by content on all 13 original columns (not by the reset cleaned-data index). | `user_checks.md` (the human's decisions and reasons) and [`verification/`](verification/README.md): the selection and comparison scripts, case extracts and comparison CSV. **8 of 8 decisions agree.** The cases were chosen to exercise specific rules, not as a representative sample. |
+
+**In the cleaning audit, the judgment and the record matching were done by different parties.**
+- **Judgment (human):** whether each row should be kept under the plan.
+- **Record matching (agent):** whether the guided cleaned data actually kept it.
+
+The agreement shows that the human's reading of the rules and the script's behaviour coincide on these eight rows. The matching itself was done by agent code, which the human did not re-run.
+
 `autonomous_run/user_checks.md` was an empty template with no checks recorded. It is not part of the submission; all human checks are in the root `user_checks.md`.
 
 ### Agent checks
@@ -166,6 +174,7 @@ All recorded in [`user_checks.md`](user_checks.md) at the project root.
 - **The code faults were found by the agent.** Errors 1 and 4 were found from its own output or a crash. Error 5, a privacy problem in a report, was missed by the agent's reading of that output and was found only in the final review.
 - **The faults of reasoning were found by the human.** The attribution (error 2) and the proposed rules (error 3) were found in review. Numerical checks alone would not establish whether those statements followed the plan.
 - **The human checks recorded no calculation discrepancies.** Each states its limits: for example, recomputing from saved predictions doesn't verify the model fit or the train/test split.
+- **The cleaning audit is the only human check that tests a rule rather than a number.** The human applied `plan.md` to raw rows independently, and all 8 decisions matched the guided output. It covers eight chosen rows. It does not cover identical tied reviews, ties with older reviews, or out-of-range ratings, because none of these occur in the data.
 - **The two runs are not fully independent.** As the comparison document notes, the autonomous run could see earlier findings in the retained documentation, and both runs share the same plan.
 
 ## Notebook status: read-only investigation

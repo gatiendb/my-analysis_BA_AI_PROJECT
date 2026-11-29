@@ -46,6 +46,7 @@ These come from the guided run, [`analysis.md`](analysis.md). The autonomous run
 | [`by_hand_checks.ipynb`](by_hand_checks.ipynb) | Human-check notebook: data and cleaning checks |
 | [`autonomous_run/by_hand_checks.ipynb`](autonomous_run/by_hand_checks.ipynb) | Human-check notebook: the same checks, plus the autonomous-run MAE check |
 | [`evidence/prediction_rule_corrections.md`](evidence/prediction_rule_corrections.md) | Transcript excerpts supporting error 3 in the error analysis |
+| [`verification/README.md`](verification/README.md) | Human audit of the cleaning rules: five cases chosen to exercise specific rules (not a representative sample), the human's decisions recorded before seeing the cleaned data, and the comparison with the guided run (8 of 8 agree) |
 | [`mistakes.md`](mistakes.md), [`autonomous_run/mistakes.md`](autonomous_run/mistakes.md) | Agent-written mistake logs |
 | [`plan.md`](plan.md) | The question, theory, test and decision rules, with dated amendments |
 | [`AGENTS.md`](AGENTS.md) | Standing rules the agent followed |
@@ -64,6 +65,7 @@ These come from the guided run, [`analysis.md`](analysis.md). The autonomous run
 ├── src/                   guided-run scripts 00–04, run in number order
 ├── results/               guided-run tables and figures
 ├── evidence/              supporting evidence for error_analysis.md
+├── verification/          human audit of the cleaning rules (scripts, case extracts, comparison)
 └── autonomous_run/        the autonomous run, a self-contained copy of the project
     ├── autonomous_analysis.md, autonomous_run_log.md, by_hand_checks.ipynb
     ├── plan.md, AGENTS.md, README.md, mistakes.md

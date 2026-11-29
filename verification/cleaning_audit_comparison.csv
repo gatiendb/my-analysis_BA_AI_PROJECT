@@ -1,0 +1,9 @@
+case,raw_index,file_line,human_decision,guided_cleaned_status,agree,content_matches_in_raw,content_matches_in_cleaned
+1,1532848,1532850,exclude,exclude,True,1,0
+1,1533523,1533525,keep,keep,True,1,1
+2,713517,713519,exclude,exclude,True,1,0
+2,713528,713530,exclude,exclude,True,1,0
+3,33678,33680,keep,keep,True,1,1
+3,33500,33502,keep,keep,True,1,1
+4,326047,326049,exclude,exclude,True,1,0
+5,39667,39669,keep,keep,True,1,1

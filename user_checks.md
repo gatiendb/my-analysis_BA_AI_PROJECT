@@ -144,3 +144,94 @@ This check verifies the peak arithmetic and the application of the support crite
 
 - **Limits:** This checks the error arithmetic using saved predictions. It does not independently verify model fitting, train/test separation, or confidence intervals.
 - **Follow-up:** No discrepancy found in the quantities checked.
+
+## 2026-11-29 — Human audit of five cleaning cases
+
+- **What I checked:** Whether selected raw records should be kept
+  or excluded under `plan.md`, “Sample and cleaning”.
+- **How:** Claude selected and displayed raw records covering five
+  cleaning situations, using seed 20261129. I recorded my decisions
+  before seeing whether the cleaning script retained those records.
+- **Row references:** The numbers below identify CSV file lines.
+  The corresponding zero-based pandas raw indices are also given.
+
+### Case 1 — Repeated reviewer–beer pair
+
+- File line 1532850 (raw_index 1532848): EXCLUDE.
+- File line 1533525 (raw_index 1533523): KEEP.
+- **Rule applied:** For a repeated named reviewer–beer pair,
+  keep only the latest observation.
+- **Evidence:** Both observations belong to Reviewer A and beer 146.
+  The excluded review is dated 8 November 2009; the retained review
+  is dated 16 April 2011 and has the larger timestamp.
+
+### Case 2 — Conflicting tied latest reviews
+
+- File line 713519 (raw_index 713517): EXCLUDE.
+- File line 713530 (raw_index 713528): EXCLUDE.
+- **Rule applied:** If the latest reviews of a named reviewer–beer
+  pair share a timestamp but conflict, exclude all those tied records
+  without substituting an older review.
+- **Evidence:** Reviewer B reviewed beer 538 twice at timestamp
+  933033601. The overall scores differ: 4.0 and 4.5. Other ratings
+  also differ, so the records are conflicting rather than identical.
+  There are no older reviews for this pair.
+
+### Case 3 — Anonymous reviews
+
+- File line 33680 (raw_index 33678): KEEP.
+- File line 33502 (raw_index 33500): KEEP.
+- **Rule applied:** Treat each review with a missing reviewer name
+  as a separate anonymous review.
+- **Evidence:** Both reviews have no reviewer name, but the required
+  beer information is present and all ratings are within range.
+  Sharing a beer and identical ratings does not establish that
+  these are the same reviewer.
+
+### Case 4 — Missing ABV
+
+- File line 326049 (raw_index 326047): EXCLUDE.
+- **Rule applied:** Exclude rows missing ABV.
+- **Evidence:** The beer_abv value is missing.
+
+### Case 5 — Zero ratings
+
+- File line 39669 (raw_index 39667): KEEP.
+- **Rule applied:** Retain zero ratings; the permitted range is
+  0–5 inclusive.
+- **Evidence:** Both overall and appearance are zero, which is
+  allowed by the plan. The other required values are present,
+  all ratings are valid, and there is no other review of this
+  beer by the same named reviewer.
+
+### Scope and follow-up
+
+These cases exercise specific cleaning rules; they are not a
+representative sample of all reviews. Case 2 was redrawn from
+conflicting-tie pairs with recorded ABV so that missing ABV would
+not determine its exclusion first.
+
+These are my expected decisions from the displayed raw records.
+Comparison with the guided run’s actual cleaned dataset is pending.
+
+### Comparison result
+
+All eight of my recorded keep/exclude decisions agreed with the
+guided run’s cleaned dataset. No disagreements were found.
+
+Claude performed the comparison by matching all 13 original columns,
+treating missing values as equal. It reported that each audited
+record was unique in the raw data and appeared at most once in
+the cleaned data. The reset cleaned-data index was not used.
+
+Evidence:
+- [Audit method and limits](verification/README.md)
+- [Selected raw records](verification/cleaning_audit_cases.md)
+- [Comparison results](verification/cleaning_audit_comparison.csv)
+
+This was human judgment of the cleaning rules followed by an
+agent-executed comparison. It checks eight selected records in the
+guided run, rather than the entire dataset or regression estimates.
+
+Identical tied reviews, ties with older reviews, and out-of-range
+ratings were not exercised by these cases.
