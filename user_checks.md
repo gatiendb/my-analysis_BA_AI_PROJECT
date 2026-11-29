@@ -211,9 +211,6 @@ representative sample of all reviews. Case 2 was redrawn from
 conflicting-tie pairs with recorded ABV so that missing ABV would
 not determine its exclusion first.
 
-These are my expected decisions from the displayed raw records.
-Comparison with the guided run’s actual cleaned dataset is pending.
-
 ### Comparison result
 
 All eight of my recorded keep/exclude decisions agreed with the
